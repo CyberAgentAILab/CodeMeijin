@@ -1,0 +1,96 @@
+name: Release Please (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      record-release-author:
+        description: Publish a verification record for a single PR opened with a personal access token.
+        type: boolean
+        default: false
+    secrets:
+      github-token:
+        description: 'GitHub token for creating releases'
+        required: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:  # zizmor: ignore[artipacked] the uv.lock push below needs this credential
+          fetch-depth: 0
+          # Persist the SAME token that release-please uses (RELEASE_TOKEN via the
+          # `github-token` secret) as the git credential. The `Update uv.lock` step
+          # below pushes a commit to the release PR branch, and that push reuses
+          # whatever credential checkout stored here. Without this, the push would
+          # fall back to the default GITHUB_TOKEN, which is read-only on repos that
+          # default GITHUB_TOKEN to read-only — so the push would fail.
+          # RELEASE_TOKEN carries its own write scope, which is why this job needs
+          # no `permissions:` block for the push to succeed.
+          token: ${{ secrets.github-token || secrets.GITHUB_TOKEN }}
+
+      - name: Verify configuration files exist
+        run: |
+          if [ ! -f "release-please-config.json" ]; then
+            echo "Error: release-please-config.json not found"
+            echo "Please run the setup script to generate configuration files"
+            exit 1
+          fi
+          if [ ! -f ".release-please-manifest.json" ]; then
+            echo "Error: .release-please-manifest.json not found"
+            echo "Please run the setup script to generate configuration files"
+            exit 1
+          fi
+          echo "✓ Configuration files found"
+
+      - name: Identify the release token owner
+        if: inputs.record-release-author
+        id: author
+        env:
+          GH_TOKEN: ${{ secrets.github-token }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "Pass a personal access token as github-token to record the release PR author." >&2
+            exit 1
+          fi
+          author_id=$(gh api user | jq -er '.id | select(type == "number" and . > 0)')
+          echo "id=$author_id" >> "$GITHUB_OUTPUT"
+
+      - name: Run Release Please
+        id: release
+        uses: googleapis/release-please-action@v5.0.0
+        with:
+          token: ${{ secrets.github-token || secrets.GITHUB_TOKEN }}
+
+      - name: Prepare the release PR
+        if: steps.release.outputs.prs_created == 'true' && (inputs.record-release-author || hashFiles('uv.lock') != '')
+        id: prepare
+        uses: $/.github/actions/prepare-release-pr
+        with:
+          pull-request: ${{ steps.release.outputs.pr }}
+          verify-author: ${{ inputs.record-release-author }}
+          author-id: ${{ steps.author.outputs.id }}
+          update-uv-lock: ${{ hashFiles('uv.lock') != '' }}
+
+      - name: Prepare release PR verification record
+        if: inputs.record-release-author && steps.release.outputs.prs_created == 'true'
+        id: record
+        env:
+          AUTHOR_ID: ${{ steps.author.outputs.id }}
+          PR_NUMBER: ${{ steps.prepare.outputs.number }}
+          VERIFIED_SHA: ${{ steps.prepare.outputs.sha }}
+        run: |
+          set -euo pipefail
+          name="release-pr-$PR_NUMBER-$AUTHOR_ID-$VERIFIED_SHA"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "$name" > "$RUNNER_TEMP/release-pr-record.txt"
+
+      - name: Publish release PR verification record
+        if: steps.record.outputs.name != ''
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ steps.record.outputs.name }}
+          path: ${{ runner.temp }}/release-pr-record.txt
+          if-no-files-found: error
+          overwrite: true

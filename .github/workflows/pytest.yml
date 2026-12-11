@@ -1,0 +1,147 @@
+name: Python Checks
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      # The tests read generated documents and the README's sample report.
+      - '.claude/rules/**'
+      - 'README.md'
+      - 'docs/index.md'
+      - '.codex-plugin/plugin.json'
+      - 'hooks/**'
+      - 'scripts/publication/**'
+      - 'spec/**'
+      # The tests load the rule registry, so an edit to it alone can
+      # break the suite.
+      - 'rules/**'
+      - 'examples/quality-analysis/**'
+      # The link and threshold tests read Markdown under docs/.
+      - 'docs/quality-assessment/**'
+      - 'docs/smells/**'
+      - 'docs/transformations/**'
+      - 'docs/principles/**'
+      - 'pyproject.toml'
+      # uv.lock pins Ruff, cmarkgfm and every other dependency the jobs
+      # install, so a lockfile-only update changes what they check.
+      - 'uv.lock'
+      # Tests read the title-validation and reusable quality workflows.
+      - '.github/workflows/pytest.yml'
+      - '.github/workflows/check-python-quality-reusable.yml'
+      - '.github/workflows/validate-pr-title.yml'
+      # test_check_python_quality_action.py runs the action's step script.
+      - '.github/actions/**'
+      # Ruff checks every tracked Python file, and scripts/, tool_claims/
+      # and .github/tests/ are in no path above.
+      - '**.py'
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      # The tests read generated documents and the README's sample report.
+      - '.claude/rules/**'
+      - 'README.md'
+      - 'docs/index.md'
+      - '.codex-plugin/plugin.json'
+      - 'hooks/**'
+      - 'scripts/publication/**'
+      - 'spec/**'
+      - 'rules/**'
+      - 'examples/quality-analysis/**'
+      - 'docs/quality-assessment/**'
+      - 'docs/smells/**'
+      - 'docs/transformations/**'
+      - 'docs/principles/**'
+      - 'pyproject.toml'
+      # uv.lock pins Ruff, cmarkgfm and every other dependency the jobs
+      # install, so a lockfile-only update changes what they check.
+      - 'uv.lock'
+      - '.github/workflows/pytest.yml'
+      - '.github/workflows/check-python-quality-reusable.yml'
+      - '.github/workflows/validate-pr-title.yml'
+      - '.github/actions/**'
+      # Ruff checks every tracked Python file, and scripts/, tool_claims/
+      # and .github/tests/ are in no path above.
+      - '**.py'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Install dependencies
+        run: uv sync --frozen --group dev
+
+      - name: Run tests
+        run: uv run pytest
+
+      - name: Run doctests
+        run: uv run python -m pytest --doctest-modules src/ spec/
+
+  mypy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Install dependencies
+        run: uv sync --frozen --group dev
+
+      - name: Run mypy
+        run: uv run mypy .
+
+  ruff:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Install dependencies
+        run: uv sync --frozen --group dev
+
+      - name: Run Ruff lint
+        run: uv run ruff check
+
+      - name: Check Ruff formatting
+        run: uv run ruff format --check

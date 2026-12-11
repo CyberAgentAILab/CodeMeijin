@@ -1,0 +1,4 @@
+rules:
+  unpinned-uses:
+    # Coverage and provenance are checked by gh actions-lock --verify in CI.
+    disable: true

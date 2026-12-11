@@ -1,0 +1,12 @@
+name: Validate PR Title
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-pr-title:
+    uses: ./.github/workflows/validate-pr-title-reusable.yml

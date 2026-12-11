@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {"matcher": "startup|resume|clear|compact|fork", "hooks": [
+        {"type": "command", "command": "sh \"${PLUGIN_ROOT}/hooks/codex-session-start.sh\"", "statusMessage": "Load CodeMeijin guidelines"}
+      ]}
+    ],
+    "PostToolUse": [
+      {"matcher": "^apply_patch$", "hooks": [
+        {"type": "command", "command": "sh \"${PLUGIN_ROOT}/hooks/codex-check-quality.sh\"", "statusMessage": "Check Python edits"}
+      ]}
+    ]
+  }
+}

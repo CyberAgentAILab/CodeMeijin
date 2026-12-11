@@ -1,0 +1,40 @@
+# Python Quality Check
+#
+# This workflow runs the CodeMeijin quality detectors over every
+# tracked .py file in this repository. Whole-repository analysis catches
+# delegation chains whose entry point is outside the pull request diff.
+# The checker manual explains which rules are covered and how levels affect
+# the verdict:
+# https://github.com/CyberAgentAILab/CodeMeijin/blob/main/src/python_quality_analysis/README.md
+#
+# The detector package ships inside the guideline repository and is installed
+# from there with uv, so this repository needs no Python setup of its own and
+# no token.
+#
+# Customization — add these under a "with:" key on the quality check step:
+#   - Leave paths unchecked (one glob per line). Deliberate-violation fixtures
+#     and vendored code belong here:
+#       exclude-paths: |
+#         examples/**
+#         vendor/**
+#   - Change rule thresholds from the guideline defaults: copy the
+#     guideline's rules/python.json into this repository, edit its
+#     "parameters", and name the copy:
+#       config: config/python-rules.json
+#
+name: Check Python Quality
+
+on: [pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check-python-quality:
+    name: check-python-quality / check-python-quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: @@GUIDELINE_REPOSITORY@@/.github/actions/check-python-quality@@@GUIDELINE_REF@@

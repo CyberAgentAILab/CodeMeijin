@@ -1,0 +1,12 @@
+name: Validate PR Title
+description: Validate the pull request title using the checked-out release-please configuration.
+
+runs:
+  using: composite
+  steps:
+    - name: Validate PR title
+      shell: bash
+      env:
+        PR_TITLE: ${{ github.event.pull_request.title }}
+      run: |
+        python3 "$GITHUB_ACTION_PATH/../../../scripts/validate_pr_title.py" "$PR_TITLE"

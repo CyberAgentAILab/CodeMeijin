@@ -1,0 +1,60 @@
+# Documentation Architecture — this repository's own documents
+#
+# Runs check-principles-links over docs/principles/, which may link only
+# inside itself. A principle must be readable without the documents that
+# derive from it.
+#
+# The paths filter names what the program reads: the directory it scans, and
+# the program itself. That makes this check skippable, so it must not be added
+# to the required-check list in the repository ruleset — a required check that
+# never starts leaves the pull request pending forever.
+
+name: Check Documentation Architecture
+
+on:
+  pull_request:
+    paths:
+      - 'docs/principles/**'
+      - 'src/documentation_architecture/**'
+      - 'src/markdown_structure/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/check-documentation-architecture.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/principles/**'
+      - 'src/documentation_architecture/**'
+      - 'src/markdown_structure/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/check-documentation-architecture.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-documentation-architecture:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Install dependencies
+        run: uv sync --frozen --no-dev
+
+      - name: Check that principles link only inside their own directory
+        run: uv run --frozen --no-dev check-principles-links docs/principles/

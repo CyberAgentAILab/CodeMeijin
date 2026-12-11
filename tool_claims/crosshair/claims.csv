@@ -1,0 +1,14 @@
+claim,command,targets,budget,analysis_kind,expected
+confirms-finite-path-space,check,tool_claims.crosshair.units.path_space.clamp,5,,confirmed
+refutes-its-mutant,check,tool_claims.crosshair.units.path_space.clamp_mutant,5,,refuted
+never-confirms-unbounded-loop,check,tool_claims.crosshair.units.path_space.total,500,,not confirmed
+refutes-its-mutant,check,tool_claims.crosshair.units.path_space.total_mutant,5,,refuted
+precondition-makes-path-space-finite,check,tool_claims.crosshair.units.path_space.total_bounded,50,,confirmed
+confirmation-depends-on-budget,check,tool_claims.crosshair.units.path_space.total_bounded,5,,not confirmed
+refutation-depends-on-budget,check,tool_claims.crosshair.units.guarded_defect.guarded_defect,2000,,refuted
+refutation-depends-on-budget,check,tool_claims.crosshair.units.guarded_defect.guarded_defect,100,,not confirmed
+analyzes-only-functions-with-a-condition,check,tool_claims.crosshair.units.contract_carriers.without_condition,50,,not analyzed
+uncaught-exception-is-a-counterexample,check,tool_claims.crosshair.units.contract_carriers.parses_source,50,,refuted
+reads-plain-asserts,check,tool_claims.crosshair.units.contract_carriers.clamp_mutant_with_asserts,50,asserts,refuted
+finds-a-difference-between-revisions,diffbehavior,tool_claims.crosshair.units.revisions.magnitude_before tool_claims.crosshair.units.revisions.magnitude_with_special_case,50,,difference found
+exhausts-paths-of-equivalent-revisions,diffbehavior,tool_claims.crosshair.units.revisions.magnitude_before tool_claims.crosshair.units.revisions.magnitude_rewritten,50,,same over all paths

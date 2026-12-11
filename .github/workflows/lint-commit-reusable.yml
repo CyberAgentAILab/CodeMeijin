@@ -1,0 +1,60 @@
+name: Lint Commit Messages (Reusable)
+
+# Validates that every commit in a pull request uses a commit type listed in
+# the caller repository's release-please-config.json (changelog-sections).
+# That file is the single source of truth for allowed commit types.
+
+on:
+  workflow_call:
+    inputs:
+      release-verified:
+        description: Whether the caller verified the release workflow record for the PR head.
+        type: boolean
+        default: false
+      python-version:
+        description: 'Python version to use for the validator (minimum 3.10)'
+        required: false
+        type: string
+        default: '3.10'
+      allow-revert-commits:
+        description: >-
+          Accept git's auto-generated Revert/Reapply commit subjects. Leave
+          false (the default) to reject them: Release Please ignores raw
+          Revert/Reapply subjects, so a squash-merged revert would skip the
+          changelog and version bump. Rewrite them as revert:/feat:/fix:
+          instead. Workflow noise (Merge, fixup!, squash!, amend!) is always
+          accepted: squash merge and autosquash typically erase it, and it
+          carries no release semantics even when merged as-is.
+        required: false
+        type: boolean
+        default: false
+
+# Reducing the token here also caps the caller's: permissions can be maintained
+# or reduced through a reusable-workflow chain, never elevated. Derivative
+# repositories call this workflow, and the steps below only read the checkout,
+# so the cap costs them nothing. Resolving the bundled composite action does
+# not go through this scope either — the Actions distribution mechanism does it.
+permissions:
+  contents: read
+
+jobs:
+  check-commit:
+    if: ${{ !inputs.release-verified }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      # $/ binds the validator to this workflow's commit, independent of the
+      # caller's checkout and without a cross-repository token.
+      - name: Validate commit messages
+        uses: $/.github/actions/validate-commit-messages
+        with:
+          allow-revert-commits: ${{ inputs.allow-revert-commits }}

@@ -1,0 +1,70 @@
+# CrossHair Claims — does the tool still behave as the Python guideline says?
+#
+# docs/python/coding/executable_specifications.md makes claims about
+# CrossHair, a tool this repository does not control. A new release can make a
+# claim false while the page and the code stay the same, and no pull request
+# check would notice. So this runs on a schedule, against the latest release:
+# pinning the version would make every weekly run identical and detect
+# nothing. The --with requirement selects the tool in the run environment;
+# the dev group also carries a locked version for local checks.
+#
+# A failure is a red run and nothing more (#653, decision 4). GitHub sends
+# the notice of a failed scheduled run to the user who last changed the cron
+# line below.
+#
+# This is a repository-local workflow, not a reusable one: repositories that
+# consume the guideline need no check of CrossHair.
+
+name: CrossHair Claims
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+  # An edit to the claims table or its units is checked before it merges,
+  # so the weekly run starts from a table that passed. pyproject.toml and
+  # uv.lock are here because they pin the pytest that runs the table.
+  pull_request:
+    paths:
+      - 'tool_claims/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/crosshair-claims.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check-claims:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Install dependencies
+        run: uv sync --frozen --group dev
+
+      # The version goes into the log first, so a red run names the release
+      # that produced it.
+      - name: Print the CrossHair version
+        run: >-
+          uv run --with crosshair-tool python -c
+          "import importlib.metadata as metadata;
+          print('crosshair-tool', metadata.version('crosshair-tool'))"
+
+      # python -m pytest, not the pytest entry point: the entry point runs on
+      # the project environment's interpreter rather than the --with environment.
+      # --durations=0 prints the time of every check, as evidence only.
+      - name: Check the documented verdicts
+        run: uv run --with crosshair-tool python -m pytest tool_claims/crosshair --durations=0

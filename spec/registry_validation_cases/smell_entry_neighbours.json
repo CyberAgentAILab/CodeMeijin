@@ -1,0 +1,68 @@
+{
+  "smells": {
+    "SMELL-H1": {
+      "status": "active",
+      "name": "Excessive Arguments",
+      "severity": "HIGH",
+      "rule": "A function takes more than {parameter_limit} parameters.",
+      "fix": "Split the function by responsibility.",
+      "measure": "parameters_in_signature",
+      "parameters": {
+        "parameter_limit": "positive_integer"
+      },
+      "fix_ref": [
+        "T14"
+      ]
+    },
+    "SMELL-H2": {
+      "status": "active",
+      "name": "Deep Nesting",
+      "severity": "HIGH",
+      "rule": "Control flow is nested {nesting_limit} or more levels deep.",
+      "fix": "Turn each error condition into an early return.",
+      "measure": "enclosing_conjuncts",
+      "parameters": {
+        "nesting_limit": "positive_integer"
+      },
+      "fix_ref": [
+        "T3"
+      ]
+    },
+    "SMELL-C4": {
+      "status": "active",
+      "name": "Deep Call Chain",
+      "severity": "CRITICAL",
+      "rule": "A call chain reaches actual work through pure delegators.",
+      "fix": "Flatten the chain into one orchestrator.",
+      "fix_ref": [
+        "T4"
+      ]
+    },
+    "SMELL-M6": {
+      "status": "active",
+      "name": "What/How Comment",
+      "severity": "MEDIUM",
+      "rule": "An inline comment states what the code does rather than why.",
+      "fix": "Rewrite the comment to state why."
+    },
+    "SMELL-C2": {
+      "status": "retired",
+      "retired_in": "9.0.0",
+      "absorbed_by": "SMELL-H2"
+    }
+  },
+  "transformations": {
+    "T3": {
+      "name": "Deep Nesting Flattening",
+      "trigger": "Control flow nests deeply"
+    },
+    "T4": {
+      "name": "Call Chain Flattening",
+      "trigger": "A call chain delegates"
+    },
+    "T14": {
+      "name": "Function Decomposition by Responsibility",
+      "trigger": "A function takes more parameters than its limit"
+    }
+  }
+}

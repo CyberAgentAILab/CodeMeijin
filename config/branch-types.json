@@ -1,0 +1,14 @@
+{
+  "types": [
+    {"name": "feat",      "description": "New features or enhancements"},
+    {"name": "fix",       "description": "Bug fixes"},
+    {"name": "docs",      "description": "Documentation changes"},
+    {"name": "refactor",  "description": "Code refactoring"},
+    {"name": "test",      "description": "Adding or updating tests"},
+    {"name": "chore",     "description": "Maintenance tasks"},
+    {"name": "ci",        "description": "CI configuration and workflow changes"},
+    {"name": "build",     "description": "Build system, dependencies, tooling changes"},
+    {"name": "perf",      "description": "Performance improvements"},
+    {"name": "milestone", "description": "Integration branch for a GitHub Milestone"}
+  ]
+}

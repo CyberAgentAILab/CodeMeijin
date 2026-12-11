@@ -1,0 +1,1079 @@
+{
+  "cases": [
+    {
+      "case": "python_requires_and_checks",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-C4", "SMELL-M6"],
+        "checked_rules": ["SMELL-H1", "SMELL-C4"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ],
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {"Line length": "at most 79 characters (PEP 8)"}
+      },
+      "verdict": "accepted",
+      "decided_by": "language_file_of"
+    },
+    {
+      "case": "typescript_without_a_checker",
+      "document": {
+        "paths": ["**/*.{ts,tsx}"],
+        "required_rules": ["SMELL-H2", "SMELL-M6"],
+        "checked_rules": [],
+        "parameters": {
+          "SMELL-H2": {"nesting_limit": 3}
+        },
+        "examples": {},
+        "conventions": {"Line length": "at most 120 characters"}
+      },
+      "verdict": "accepted",
+      "decided_by": "language_file_of"
+    },
+    {
+      "case": "required_but_not_checked",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-M6"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {"Imports": "absolute only"}
+      },
+      "verdict": "accepted",
+      "decided_by": "checked_rules_of"
+    },
+    {
+      "case": "example_for_a_required_unchecked_rule",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-C4"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ],
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "accepted",
+      "decided_by": "examples_of"
+    },
+    {
+      "case": "conventions_empty",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "accepted",
+      "decided_by": "conventions_of"
+    },
+    {
+      "case": "convention_with_a_code_span",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {},
+        "conventions": {"Imports": "absolute only; `from . import` is forbidden"}
+      },
+      "verdict": "accepted",
+      "decided_by": "convention_statement_of"
+    },
+    {
+      "case": "unknown_top_level_field",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {},
+        "conventions": {},
+        "language": "any value"
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_an_unrecognised_field",
+      "rejection": "unrecognised field: language"
+    },
+    {
+      "case": "paths_absent",
+      "document": {
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_missing_language_field",
+      "rejection": "paths is missing"
+    },
+    {
+      "case": "required_rules_absent",
+      "document": {
+        "paths": ["**/*.py"],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_missing_language_field",
+      "rejection": "required_rules is missing"
+    },
+    {
+      "case": "checked_rules_absent",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_missing_language_field",
+      "rejection": "checked_rules is missing"
+    },
+    {
+      "case": "parameters_absent",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_missing_language_field",
+      "rejection": "parameters is missing"
+    },
+    {
+      "case": "examples_absent",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_missing_language_field",
+      "rejection": "examples is missing"
+    },
+    {
+      "case": "conventions_absent",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_missing_language_field",
+      "rejection": "conventions is missing"
+    },
+    {
+      "case": "paths_empty",
+      "document": {
+        "paths": [],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "globs_of",
+      "rejection": "paths must name at least one glob; a language file that matches no file governs nothing"
+    },
+    {
+      "case": "paths_duplicated",
+      "document": {
+        "paths": ["**/*.py", "**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_repeat",
+      "rejection": "paths names **/*.py twice"
+    },
+    {
+      "case": "paths_not_a_string",
+      "document": {
+        "paths": [1],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "sequence_field_of",
+      "rejection": "every entry of paths is a string"
+    },
+    {
+      "case": "required_rules_empty",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": [],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "required_rules_of",
+      "rejection": "required_rules must name at least one rule; a language that adopts nothing is governed by nothing"
+    },
+    {
+      "case": "required_rules_duplicated",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_repeat",
+      "rejection": "required_rules names SMELL-H1 twice"
+    },
+    {
+      "case": "required_rules_not_a_string",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": [1],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "sequence_field_of",
+      "rejection": "every entry of required_rules is a string"
+    },
+    {
+      "case": "required_rules_unknown_id",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-Z9"],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_rule_that_is_not_active",
+      "rejection": "required_rules names SMELL-Z9; the general layer holds no such smell"
+    },
+    {
+      "case": "required_rules_retired_id",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-C2"],
+        "checked_rules": [],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_rule_that_is_not_active",
+      "rejection": "required_rules names SMELL-C2; a retired rule is enforced by nothing"
+    },
+    {
+      "case": "checked_rules_not_required",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1", "SMELL-C4"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ],
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "checked_rules_of",
+      "rejection": "checked_rules names SMELL-C4; required_rules does not"
+    },
+    {
+      "case": "checked_rules_duplicated",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1", "SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_repeat",
+      "rejection": "checked_rules names SMELL-H1 twice"
+    },
+    {
+      "case": "checked_rules_not_a_string",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [1],
+        "parameters": {},
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "sequence_field_of",
+      "rejection": "every entry of checked_rules is a string"
+    },
+    {
+      "case": "checked_rules_without_a_fix_ref",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-M6"],
+        "checked_rules": ["SMELL-M6"],
+        "parameters": {},
+        "examples": {
+          "SMELL-M6": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_checked_rule_without_a_fix",
+      "rejection": "checked_rules names SMELL-M6; the general layer states no fix_ref for it"
+    },
+    {
+      "case": "parameters_missing_for_checked_measure",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {},
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "parameter_values_of",
+      "rejection": "parameters states no value for SMELL-H1"
+    },
+    {
+      "case": "parameters_missing_for_unchecked_measure",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-C4"],
+        "checked_rules": ["SMELL-C4"],
+        "parameters": {},
+        "examples": {
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "parameter_values_of",
+      "rejection": "parameters states no value for SMELL-H1"
+    },
+    {
+      "case": "parameters_for_a_required_unchecked_rule",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-C4"],
+        "checked_rules": ["SMELL-C4"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "accepted",
+      "decided_by": "parameter_values_of"
+    },
+    {
+      "case": "parameters_for_a_rule_not_required",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-C4"],
+        "checked_rules": ["SMELL-C4"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "quantity_a_language_may_value",
+      "rejection": "parameters states a value for SMELL-H1; required_rules does not name it"
+    },
+    {
+      "case": "parameters_for_a_rule_without_measure",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-C4"],
+        "checked_rules": ["SMELL-C4"],
+        "parameters": {
+          "SMELL-C4": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "quantity_a_language_may_value",
+      "rejection": "parameters states a value for SMELL-C4; it declares no measure"
+    },
+    {
+      "case": "parameter_name_unknown",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"line_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "values_for_one_rule",
+      "rejection": "SMELL-H1 declares no parameter named line_limit"
+    },
+    {
+      "case": "parameter_value_missing_for_a_declared_name",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "values_for_one_rule",
+      "rejection": "SMELL-H1 states no value for the declared parameter parameter_limit"
+    },
+    {
+      "case": "parameter_value_not_a_number",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": "five"}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "parameter_value_of",
+      "rejection": "parameter_limit must be a positive integer; got 'five'"
+    },
+    {
+      "case": "parameter_value_not_positive",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 0}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "parameter_value_of",
+      "rejection": "parameter_limit must be a positive integer; got 0"
+    },
+    {
+      "case": "parameter_value_boolean",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": true}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "parameter_value_of",
+      "rejection": "parameter_limit must be a positive integer; a boolean would silently mean 1"
+    },
+    {
+      "case": "example_missing_for_checked_rule",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "examples_of",
+      "rejection": "examples names no file for SMELL-H1"
+    },
+    {
+      "case": "example_array_empty",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": []
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "example_paths_of",
+      "rejection": "examples states an empty array for SMELL-H1"
+    },
+    {
+      "case": "example_single_path_for_checked_rule",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_an_incomplete_example_pair",
+      "rejection": "examples names no compliant file for the checked SMELL-H1"
+    },
+    {
+      "case": "example_not_required",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ],
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "examples_of",
+      "rejection": "examples names SMELL-C4; required_rules does not"
+    },
+    {
+      "case": "example_paths_duplicated",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_repeat",
+      "rejection": "examples for SMELL-H1 names examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py twice"
+    },
+    {
+      "case": "example_file_absent",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_absent.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_an_absent_example",
+      "rejection": "example path names no file"
+    },
+    {
+      "case": "example_outside_the_repository",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "/etc/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_an_example_outside_the_repository",
+      "rejection": "example path must be repository-relative"
+    },
+    {
+      "case": "example_with_a_drive_letter",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "C:/compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_an_example_outside_the_repository",
+      "rejection": "example path must be repository-relative"
+    },
+    {
+      "case": "example_with_a_backslash_parent",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "..\\compliant_six_positional.py"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_an_example_outside_the_repository",
+      "rejection": "example path must be repository-relative"
+    },
+    {
+      "case": "example_outside_paths",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": ["SMELL-H1"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py",
+            "docs/quality-assessment/rule_registry_schema.md"
+          ]
+        },
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_an_example_outside_the_language",
+      "rejection": "example path matches no glob in paths"
+    },
+    {
+      "case": "convention_names_a_smell_id",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {},
+        "conventions": {"Type annotations": "every parameter is explicit (SMELL-M3)"}
+      },
+      "verdict": "rejected",
+      "decided_by": "convention_statement_of",
+      "rejection": "a convention must name no smell ID; a rule with an ID lives in the general layer"
+    },
+    {
+      "case": "convention_emphasised",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {},
+        "conventions": {"Line length": "**at most 79 characters**"}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_emphasis_in_a_sentence",
+      "rejection": "convention statement must carry no emphasis marker outside a code span; each site adds its own"
+    },
+    {
+      "case": "convention_name_empty",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {},
+        "conventions": {"": "at most 79 characters"}
+      },
+      "verdict": "rejected",
+      "decided_by": "convention_name_of",
+      "rejection": "convention name must not be empty"
+    },
+    {
+      "case": "convention_statement_empty",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {},
+        "conventions": {"Line length": ""}
+      },
+      "verdict": "rejected",
+      "decided_by": "convention_statement_of",
+      "rejection": "convention statement must not be empty"
+    },
+    {
+      "case": "guideline_version_stated",
+      "document": {
+        "guideline_version": "10.1.0",
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "accepted",
+      "decided_by": "guideline_version_of"
+    },
+    {
+      "case": "guideline_version_not_a_string",
+      "document": {
+        "guideline_version": 10,
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "guideline_version_of",
+      "rejection": "guideline_version must be a string"
+    },
+    {
+      "case": "guideline_version_empty",
+      "document": {
+        "guideline_version": "",
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1"],
+        "checked_rules": [],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {},
+        "conventions": {}
+      },
+      "verdict": "rejected",
+      "decided_by": "guideline_version_of",
+      "rejection": "guideline_version must not be empty"
+    },
+    {
+      "case": "levels_stated_for_some_checked_rules",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-C4", "SMELL-M6"],
+        "checked_rules": ["SMELL-H1", "SMELL-C4"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ],
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {},
+        "levels": {"SMELL-H1": "warn", "SMELL-C4": "off"}
+      },
+      "verdict": "accepted",
+      "decided_by": "levels_of"
+    },
+    {
+      "case": "levels_empty",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-C4", "SMELL-M6"],
+        "checked_rules": ["SMELL-H1", "SMELL-C4"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ],
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {},
+        "levels": {}
+      },
+      "verdict": "accepted",
+      "decided_by": "levels_of"
+    },
+    {
+      "case": "levels_not_an_object",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-C4", "SMELL-M6"],
+        "checked_rules": ["SMELL-H1", "SMELL-C4"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ],
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {},
+        "levels": ["SMELL-H1"]
+      },
+      "verdict": "rejected",
+      "decided_by": "mapping_field_of",
+      "rejection": "levels is missing"
+    },
+    {
+      "case": "levels_name_a_rule_not_checked",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-C4", "SMELL-M6"],
+        "checked_rules": ["SMELL-H1", "SMELL-C4"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ],
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {},
+        "levels": {"SMELL-M6": "warn"}
+      },
+      "verdict": "rejected",
+      "decided_by": "levels_of",
+      "rejection": "levels names SMELL-M6; checked_rules does not"
+    },
+    {
+      "case": "level_unknown",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-C4", "SMELL-M6"],
+        "checked_rules": ["SMELL-H1", "SMELL-C4"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ],
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {},
+        "levels": {"SMELL-H1": "warning"}
+      },
+      "verdict": "rejected",
+      "decided_by": "level_of",
+      "rejection": "levels gives SMELL-H1 the level \"warning\"; a level is \"error\", \"warn\" or \"off\""
+    },
+    {
+      "case": "level_not_a_string",
+      "document": {
+        "paths": ["**/*.py"],
+        "required_rules": ["SMELL-H1", "SMELL-C4", "SMELL-M6"],
+        "checked_rules": ["SMELL-H1", "SMELL-C4"],
+        "parameters": {
+          "SMELL-H1": {"parameter_limit": 5}
+        },
+        "examples": {
+          "SMELL-H1": [
+            "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py",
+            "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py"
+          ],
+          "SMELL-C4": [
+            "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py",
+            "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py"
+          ]
+        },
+        "conventions": {},
+        "levels": {"SMELL-H1": 1}
+      },
+      "verdict": "rejected",
+      "decided_by": "level_of",
+      "rejection": "levels gives SMELL-H1 the level 1; a level is \"error\", \"warn\" or \"off\""
+    }
+  ]
+}

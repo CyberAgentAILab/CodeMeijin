@@ -1,0 +1,78 @@
+# Installed Wheel — does check-quality work from the built package?
+#
+# The Python Checks workflow runs from the checkout, where rules/ is always
+# present, so it cannot see a wheel that leaves the rule registry out. This
+# workflow builds the wheel and runs the checker from it, outside the
+# checkout. The steps live in scripts/check_installed_wheel.sh, so the same
+# check runs locally.
+
+name: Installed Wheel
+
+on:
+  pull_request:
+    paths:
+      - 'README.md'
+      - '.python-version'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'src/**'
+      - 'rules/**'
+      - 'examples/quality-analysis/smell_c1_oversized_function/**'
+      - 'scripts/check_installed_wheel.sh'
+      - '.github/workflows/installed-wheel.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'README.md'
+      - '.python-version'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'src/**'
+      - 'rules/**'
+      - 'examples/quality-analysis/smell_c1_oversized_function/**'
+      - 'scripts/check_installed_wheel.sh'
+      - '.github/workflows/installed-wheel.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  installed-wheel:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Check the installed wheel
+        run: ./scripts/check_installed_wheel.sh "$RUNNER_TEMP"
+
+      # Run the commands users copy so a README edit cannot drift from this check.
+      - name: Check the README quickstart from a fresh clone
+        shell: bash
+        run: |
+          git clone --no-local --quiet . "$RUNNER_TEMP/readme-checker"
+          cd "$RUNNER_TEMP/readme-checker"
+          extract_readme_block() {
+            awk -v marker="$1" -v opening_fence="$2" '
+              $0 == marker { marked = 1; next }
+              marked && !inside {
+                if ($0 != opening_fence) exit 1
+                inside = 1
+                next
+              }
+              inside && $0 == "```" { closed = 1; exit }
+              inside { print; if (NF) content = 1 }
+              END { if (!closed || !content) exit 1 }
+            ' README.md
+          }
+          extract_readme_block '<!-- checker-quickstart -->' '```bash' > "$RUNNER_TEMP/readme-checker.sh"
+          extract_readme_block '<!-- checker-quickstart-output -->' '```text' > "$RUNNER_TEMP/readme-checker.expected"
+          bash -euo pipefail "$RUNNER_TEMP/readme-checker.sh" | tee "$RUNNER_TEMP/readme-checker.log"
+          diff -u "$RUNNER_TEMP/readme-checker.expected" "$RUNNER_TEMP/readme-checker.log"

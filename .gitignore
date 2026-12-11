@@ -1,0 +1,38 @@
+# Zensical build output
+site/
+
+# Rule candidates an agent records for /extract-rule; each one becomes
+# an issue draft or is discarded, so none is committed.
+/.claude/rule-candidates.json
+
+# Git worktrees (see docs/git/workflow.md — worktrees live inside the repo)
+/.worktrees/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+build/
+env/
+venv/
+.venv/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Log files emitted when executing the logging doc examples (docs/python/operations/logging.md)
+*.log
+
+node_modules/

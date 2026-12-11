@@ -1,0 +1,44 @@
+# Rule Documents — does every document that restates a rule match rules/?
+#
+# Every document generated_documents() in src/rule_documents/__main__.py
+# lists is written from rules/ by
+# `uv run python -m rule_documents`. This workflow regenerates them in check
+# mode and fails on any document that differs, naming the file and the
+# command, so a hand edit to a generated document cannot merge.
+#
+# The check is required on main, so it has no paths filter: a required check
+# that never starts leaves a pull request pending forever.
+#
+# The workflow checks rather than commits the regenerated documents. A commit
+# pushed with GITHUB_TOKEN starts no workflow, so the other required checks
+# would never run on it, and the token cannot push to a fork's branch.
+
+name: Rule Documents
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  rule-documents:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Check the generated documents
+        run: uv run python -m rule_documents --check

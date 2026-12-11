@@ -1,0 +1,7 @@
+{
+  "name": "codemeijin",
+  "owner": {"name": "CyberAgent AI Lab"},
+  "plugins": [
+    {"name": "codemeijin", "source": "./"}
+  ]
+}

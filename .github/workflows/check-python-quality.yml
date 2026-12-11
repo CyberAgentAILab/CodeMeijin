@@ -1,0 +1,49 @@
+# Python Quality Check — this repository's own pull requests
+#
+# Runs the guideline quality detectors over every tracked Python file in this
+# repository, using the composite action from the workflow's own commit.
+#
+# A derivative repository gets a caller of its own, written by
+# scripts/setup-derivative-repo.sh --with-python-quality. It is not this file:
+# it calls the quality action by org, repo and ref. The one part that must
+# match is the status check name `check-python-quality / check-python-quality`.
+# Both workflow files set the job name explicitly.
+# Branch protection in every repository waits on that exact name.
+#
+# See: docs/git/setup-validation.md
+
+name: Check Python Quality
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+# No paths filter, unlike pytest.yml. The check reads the whole repository
+# rather than the pull request's diff, so a filter would let an edit outside
+# the listed paths merge unchecked — and a required check that never starts
+# leaves the pull request pending forever.
+
+permissions:
+  contents: read
+
+jobs:
+  check-python-quality:
+    name: check-python-quality / check-python-quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check Python quality (in-repo action)
+        uses: $/.github/actions/check-python-quality
+        with:
+          # examples/quality-analysis/**/violation_*.py are deliberate violation
+          # fixtures — the detectors are meant to fire on them.
+          # tool_claims/crosshair/units/ holds measured units whose shape is the
+          # measurement: a four-condition `and` guard and eight branches in one
+          # function. Rewriting them to pass the checklist would change the
+          # budget the search needs. The harness beside them stays checked.
+          exclude-paths: |
+            examples/**
+            tool_claims/crosshair/units/**

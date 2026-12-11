@@ -1,0 +1,62 @@
+name: Check Python Quality (Reusable)
+
+# Runs the guideline quality detectors over every tracked Python file in the
+# caller's repository, and fails the check when a violation of a rule at the
+# error level is found. The detector package ships inside the check-python-quality composite action's
+# repository copy and is installed from there with uv, so callers need no token
+# and no Python of their own.
+
+on:
+  workflow_call:
+    inputs:
+      exclude-paths:
+        description: >-
+          Globs for paths to leave unchecked, one per line. Each glob is
+          matched whole against a repository-relative path and against every
+          directory above it, so 'examples/**' skips that entire tree.
+        required: false
+        type: string
+        default: ''
+      config:
+        description: >-
+          Path, relative to the repository root, of a language file in the
+          shape of the guideline's rules/python.json. The file replaces the
+          shipped rules/python.json whole. Empty uses the shipped file.
+        required: false
+        type: string
+        default: ''
+
+# Reducing the token here also caps the caller's: permissions can be maintained
+# or reduced through a reusable-workflow chain, never elevated. Derivative
+# repositories call this workflow, and the steps below only read the checkout,
+# so the cap costs them nothing. Resolving the bundled composite action does
+# not go through this scope either — the Actions distribution mechanism does it.
+permissions:
+  contents: read
+
+jobs:
+  check-python-quality:
+    runs-on: ubuntu-latest
+    steps:
+      # No fetch-depth here on purpose. The check selects files with
+      # git ls-files, which reads the index rather than history, so a
+      # single-commit clone already lists every tracked .py file and the check
+      # is correct at any depth. Measured on this repository: depth 1 and a full
+      # clone both list the same 119 tracked .py files, for a 676K .git
+      # directory instead of 2.0M.
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # $/ resolves the action from this workflow's commit, even when the
+      # checkout belongs to a derivative repository.
+      - name: Check Python quality
+        uses: $/.github/actions/check-python-quality
+        with:
+          exclude-paths: ${{ inputs.exclude-paths }}
+          config: ${{ inputs.config }}
+
+      - name: Report status
+        if: always()
+        run: |
+          echo "Python quality check completed with status: ${{ job.status }}"

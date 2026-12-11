@@ -1,0 +1,210 @@
+{
+  "guideline_version": "10.9.1",
+  "paths": [
+    "**/*.py"
+  ],
+  "required_rules": [
+    "SMELL-C1",
+    "SMELL-C3",
+    "SMELL-C4",
+    "SMELL-H1",
+    "SMELL-H2",
+    "SMELL-H3",
+    "SMELL-H4",
+    "SMELL-H5",
+    "SMELL-H6",
+    "SMELL-H7",
+    "SMELL-H8",
+    "SMELL-H10",
+    "SMELL-H11",
+    "SMELL-H12",
+    "SMELL-H13",
+    "SMELL-M1",
+    "SMELL-M2",
+    "SMELL-M4",
+    "SMELL-M5",
+    "SMELL-M6",
+    "SMELL-M7"
+  ],
+  "checked_rules": [
+    "SMELL-C1",
+    "SMELL-C3",
+    "SMELL-C4",
+    "SMELL-H1",
+    "SMELL-H2",
+    "SMELL-H10",
+    "SMELL-H11",
+    "SMELL-M2"
+  ],
+  "parameters": {
+    "SMELL-C1": {
+      "statement_limit": 10
+    },
+    "SMELL-C4": {
+      "chain_limit": 3
+    },
+    "SMELL-H1": {
+      "parameter_limit": 5
+    },
+    "SMELL-H2": {
+      "nesting_limit": 3
+    },
+    "SMELL-H5": {
+      "depth_limit": 2
+    }
+  },
+  "levels": {
+    "SMELL-C1": "error",
+    "SMELL-C3": "error",
+    "SMELL-C4": "error",
+    "SMELL-H1": "error",
+    "SMELL-H2": "error",
+    "SMELL-H10": "error",
+    "SMELL-H11": "error",
+    "SMELL-M2": "warn"
+  },
+  "examples": {
+    "SMELL-C1": [
+      "examples/quality-analysis/smell_c1_oversized_function/compliant_class_method.py",
+      "examples/quality-analysis/smell_c1_oversized_function/compliant_elif_branch.py",
+      "examples/quality-analysis/smell_c1_oversized_function/compliant_match_dispatch.py",
+      "examples/quality-analysis/smell_c1_oversized_function/compliant_multi_branch.py",
+      "examples/quality-analysis/smell_c1_oversized_function/compliant_nested_definition.py",
+      "examples/quality-analysis/smell_c1_oversized_function/compliant_sequential_statements.py",
+      "examples/quality-analysis/smell_c1_oversized_function/compliant_wrapped_call.py",
+      "examples/quality-analysis/smell_c1_oversized_function/violation_class_method.py",
+      "examples/quality-analysis/smell_c1_oversized_function/violation_elif_branch.py",
+      "examples/quality-analysis/smell_c1_oversized_function/violation_match_dispatch.py",
+      "examples/quality-analysis/smell_c1_oversized_function/violation_multi_branch.py",
+      "examples/quality-analysis/smell_c1_oversized_function/violation_nested_definition.py",
+      "examples/quality-analysis/smell_c1_oversized_function/violation_sequential_statements.py",
+      "examples/quality-analysis/smell_c1_oversized_function/violation_wrapped_call.py"
+    ],
+    "SMELL-C3": [
+      "examples/quality-analysis/smell_c3_mutable_member_state/compliant_history_append.py",
+      "examples/quality-analysis/smell_c3_mutable_member_state/compliant_member_reassignment.py",
+      "examples/quality-analysis/smell_c3_mutable_member_state/compliant_settings_item_write.py",
+      "examples/quality-analysis/smell_c3_mutable_member_state/violation_history_append.py",
+      "examples/quality-analysis/smell_c3_mutable_member_state/violation_member_reassignment.py",
+      "examples/quality-analysis/smell_c3_mutable_member_state/violation_settings_item_write.py"
+    ],
+    "SMELL-C4": [
+      "examples/quality-analysis/smell_c4_delegation_chain/compliant_bare_call_delegator.py",
+      "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_four.py",
+      "examples/quality-analysis/smell_c4_delegation_chain/compliant_chain_of_three.py",
+      "examples/quality-analysis/smell_c4_delegation_chain/violation_bare_call_delegator.py",
+      "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_four.py",
+      "examples/quality-analysis/smell_c4_delegation_chain/violation_chain_of_three.py"
+    ],
+    "SMELL-H1": [
+      "examples/quality-analysis/smell_h1_excessive_parameters/compliant_method_with_self.py",
+      "examples/quality-analysis/smell_h1_excessive_parameters/compliant_mixed_kinds.py",
+      "examples/quality-analysis/smell_h1_excessive_parameters/compliant_six_positional.py",
+      "examples/quality-analysis/smell_h1_excessive_parameters/violation_method_with_self.py",
+      "examples/quality-analysis/smell_h1_excessive_parameters/violation_mixed_kinds.py",
+      "examples/quality-analysis/smell_h1_excessive_parameters/violation_six_positional.py"
+    ],
+    "SMELL-H2": [
+      "examples/quality-analysis/smell_h2_deep_nesting/compliant_compound_condition.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/compliant_elif_chain.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/compliant_except_handler.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/compliant_for_if_if.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/compliant_match_case.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/compliant_nested_if.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/compliant_while_mixed.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/compliant_with_statement.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/violation_compound_condition.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/violation_elif_chain.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/violation_except_handler.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/violation_for_if_if.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/violation_match_case.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/violation_nested_if.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/violation_while_mixed.py",
+      "examples/quality-analysis/smell_h2_deep_nesting/violation_with_statement.py"
+    ],
+    "SMELL-H3": [
+      "examples/quality-analysis/smell_h3_variable_purpose_drift/compliant_subtotal_becomes_tax.py",
+      "examples/quality-analysis/smell_h3_variable_purpose_drift/violation_subtotal_becomes_tax.py"
+    ],
+    "SMELL-H4": [
+      "examples/quality-analysis/smell_h4_single_responsibility_violation/compliant_and_in_name.py",
+      "examples/quality-analysis/smell_h4_single_responsibility_violation/violation_and_in_name.py"
+    ],
+    "SMELL-H5": [
+      "examples/quality-analysis/smell_h5_deep_inheritance/compliant_four_level_hierarchy.py",
+      "examples/quality-analysis/smell_h5_deep_inheritance/violation_four_level_hierarchy.py"
+    ],
+    "SMELL-H6": [
+      "examples/quality-analysis/smell_h6_artificial_parameter_grouping/compliant_one_field_read.py",
+      "examples/quality-analysis/smell_h6_artificial_parameter_grouping/violation_one_field_read.py"
+    ],
+    "SMELL-H7": [
+      "examples/quality-analysis/smell_h7_exception_swallowing/compliant_broad_except_pass.py",
+      "examples/quality-analysis/smell_h7_exception_swallowing/violation_broad_except_pass.py"
+    ],
+    "SMELL-H8": [
+      "examples/quality-analysis/smell_h8_boolean_control_flag/compliant_preview_flag.py",
+      "examples/quality-analysis/smell_h8_boolean_control_flag/violation_preview_flag.py"
+    ],
+    "SMELL-H10": [
+      "examples/quality-analysis/smell_h10_guard_as_expression/compliant_assignment_chain.py",
+      "examples/quality-analysis/smell_h10_guard_as_expression/compliant_stacked_ternary.py",
+      "examples/quality-analysis/smell_h10_guard_as_expression/compliant_validation_fallback_ternary.py",
+      "examples/quality-analysis/smell_h10_guard_as_expression/violation_assignment_chain.py",
+      "examples/quality-analysis/smell_h10_guard_as_expression/violation_stacked_ternary.py",
+      "examples/quality-analysis/smell_h10_guard_as_expression/violation_validation_fallback_ternary.py"
+    ],
+    "SMELL-H11": [
+      "examples/quality-analysis/smell_h11_schema_keyed_dict_return/compliant_bare_dict_annotation.py",
+      "examples/quality-analysis/smell_h11_schema_keyed_dict_return/compliant_heterogeneous_literal_build.py",
+      "examples/quality-analysis/smell_h11_schema_keyed_dict_return/compliant_weak_value_annotation.py",
+      "examples/quality-analysis/smell_h11_schema_keyed_dict_return/violation_bare_dict_annotation.py",
+      "examples/quality-analysis/smell_h11_schema_keyed_dict_return/violation_heterogeneous_literal_build.py",
+      "examples/quality-analysis/smell_h11_schema_keyed_dict_return/violation_weak_value_annotation.py"
+    ],
+    "SMELL-H12": [
+      "examples/quality-analysis/smell_h12_tautological_test/compliant_oracle_from_implementation.py",
+      "examples/quality-analysis/smell_h12_tautological_test/violation_oracle_from_implementation.py"
+    ],
+    "SMELL-H13": [
+      "examples/quality-analysis/smell_h13_extensional_only_specification/compliant_examples_only.py",
+      "examples/quality-analysis/smell_h13_extensional_only_specification/violation_examples_only.py"
+    ],
+    "SMELL-M1": [
+      "examples/quality-analysis/smell_m1_abbreviated_names/compliant_loop_variables.py",
+      "examples/quality-analysis/smell_m1_abbreviated_names/violation_loop_variables.py"
+    ],
+    "SMELL-M2": [
+      "examples/quality-analysis/smell_m2_type_dispatch/compliant_list_or_mapping.py",
+      "examples/quality-analysis/smell_m2_type_dispatch/compliant_parser_two_results.py",
+      "examples/quality-analysis/smell_m2_type_dispatch/compliant_unnamed_variant_union.py",
+      "examples/quality-analysis/smell_m2_type_dispatch/violation_list_or_mapping.py",
+      "examples/quality-analysis/smell_m2_type_dispatch/violation_parser_two_results.py",
+      "examples/quality-analysis/smell_m2_type_dispatch/violation_unnamed_variant_union.py"
+    ],
+    "SMELL-M4": [
+      "examples/quality-analysis/smell_m4_magic_values/compliant_status_and_duration.py",
+      "examples/quality-analysis/smell_m4_magic_values/violation_status_and_duration.py"
+    ],
+    "SMELL-M5": [
+      "examples/quality-analysis/smell_m5_vague_function_name/compliant_process_prefix.py",
+      "examples/quality-analysis/smell_m5_vague_function_name/violation_process_prefix.py"
+    ],
+    "SMELL-M6": [
+      "examples/quality-analysis/smell_m6_what_how_comment/compliant_restating_comments.py",
+      "examples/quality-analysis/smell_m6_what_how_comment/violation_restating_comments.py"
+    ],
+    "SMELL-M7": [
+      "examples/quality-analysis/smell_m7_generic_module_name/compliant_grab_bag_module.py",
+      "examples/quality-analysis/smell_m7_generic_module_name/violation_grab_bag_module.py"
+    ]
+  },
+  "conventions": {
+    "Line length": "at most 79 characters (PEP 8)",
+    "Docstring and comment line length": "at most 72 characters (PEP 8)",
+    "Imports": "absolute only; a relative import is forbidden",
+    "Booleans": "a boolean name reads `is_` or `has_` followed by what it asserts",
+    "Docstrings": "Google style on every public function, class and method, with a runnable `Example:` section",
+    "Specifications": "state what a unit must satisfy in a form that runs — a table a test reads, a type, a doctest, a property, or a contract — not in prose a reader compares against the code by hand"
+  }
+}

@@ -1,0 +1,63 @@
+name: Verify Code Examples
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**/*.md'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/verify-code-examples.yml'
+      - 'config/mypy-docs.ini'
+      - 'src/doc_code_blocks/**'
+      # Examples import spec.rule_registry.
+      - 'spec/**'
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**/*.md'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/verify-code-examples.yml'
+      - 'config/mypy-docs.ini'
+      - 'src/doc_code_blocks/**'
+      - 'spec/**'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: uv sync
+
+      # Execute every Python code block across all docs. Files that are not meant
+      # to run (whole-file pseudo-code) opt out with `<!--pytest-codeblocks:skipfile-->`;
+      # individual non-runnable blocks opt out with `<!-- pytest.mark.skip -->`.
+      - name: Verify Python code examples
+        run: |
+          mapfile -t markdown_files < <(find docs -name '*.md' | sort)
+          uv run pytest --codeblocks "${markdown_files[@]}"
+
+      # Type-check the same blocks. mypy reads only .py files, so each
+      # block is written out as a module first; a module's path is its
+      # document's path with the line of its opening fence added.
+      # MYPYPATH is the root module names start from; only this step
+      # knows that directory, so the config file cannot set it.
+      - name: Type-check Python code examples
+        run: |
+          uv run python -m doc_code_blocks "$RUNNER_TEMP/doc_code_blocks"
+          MYPYPATH="$RUNNER_TEMP/doc_code_blocks" uv run mypy --config-file config/mypy-docs.ini "$RUNNER_TEMP/doc_code_blocks"

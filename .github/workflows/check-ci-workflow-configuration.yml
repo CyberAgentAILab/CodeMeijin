@@ -1,0 +1,64 @@
+# CI Workflow Configuration — this repository's own workflows
+#
+# Runs check-workflow-permissions over .github/workflows/, where every
+# workflow declares the token scopes it uses. The reasoning is in the
+# program's module docstring.
+#
+# release-please-reusable.yml is the one exemption. Its push authenticates
+# with RELEASE_TOKEN, which carries its own write scope, and the reason is
+# recorded in that workflow. A block there would state a grant the job does
+# not use. The program fails if the file stops needing the exemption, so this
+# flag cannot outlive its reason.
+#
+# The paths filter names what the program reads: the directory it scans, and
+# the program itself. That makes this check skippable, so it must not be added
+# to the required-check list in the repository ruleset — a required check that
+# never starts leaves the pull request pending forever.
+
+name: Check CI Workflow Configuration
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+      - 'src/ci_workflow_configuration/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/**'
+      - 'src/ci_workflow_configuration/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-ci-workflow-configuration:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Install dependencies
+        run: uv sync --frozen --no-dev
+
+      - name: Check that every workflow declares its token scopes
+        run: >-
+          uv run --frozen --no-dev check-workflow-permissions .github/workflows/
+          --exempt release-please-reusable.yml

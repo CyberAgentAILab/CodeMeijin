@@ -1,0 +1,53 @@
+# Each local hook runs the tool from the uv environment, so Ruff and mypy keep
+# the versions uv.lock pins and the configuration in pyproject.toml. A hook
+# pulled from the tool's own pre-commit repository would pin a second version
+# here.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --frozen ruff check --fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --frozen ruff format
+        language: system
+        types_or: [python, pyi]
+      # mypy checks the whole repository, as .github/workflows/pytest.yml
+      # does: an edit to one file can break a type check in another.
+      - id: mypy
+        name: mypy
+        entry: uv run --frozen mypy .
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
+      # Both linters check every workflow, as .github/workflows/workflow-lint.yml
+      # does, so a change to one file is checked against the whole set.
+      - id: actionlint
+        name: actionlint
+        entry: uv run --frozen actionlint
+        language: system
+        files: ^\.github/
+        pass_filenames: false
+      - id: zizmor
+        name: zizmor
+        entry: uv run --frozen zizmor --offline --min-severity medium --config .github/zizmor.yml .
+        language: system
+        files: ^(\.github/|\.pre-commit-config\.yaml$)
+        pass_filenames: false
+  # betterleaks is a Go binary with no PyPI package, so uv.lock cannot pin it.
+  # This rev is its only pin: Dependabot updates it, and both hooks build that
+  # release with Go. The first scans the staged changes of each commit. The
+  # second scans the full history; it is in the manual stage so a commit never
+  # waits for it, and .github/workflows/secret-scan.yml runs it.
+  - repo: https://github.com/betterleaks/betterleaks
+    rev: v1.10.1
+    hooks:
+      - id: betterleaks
+      - id: betterleaks
+        alias: betterleaks-history
+        name: Detect hardcoded secrets in git history
+        entry: betterleaks git --redact --verbose .
+        stages: [manual]

@@ -1,0 +1,49 @@
+# Commit Message Validation
+#
+# This workflow validates that all commits in pull requests follow
+# Conventional Commits format (https://www.conventionalcommits.org/)
+#
+# Examples of valid commit messages:
+#   - feat: add user authentication
+#   - fix(api): handle null response
+#   - docs: update installation guide
+#   - test: add unit tests for parser
+#
+# Configuration:
+#   Allowed commit types come from the "changelog-sections" list in
+#   release-please-config.json. The validator action rejects other types.
+#
+# Customization:
+#   - To use a different Python version, edit the setup-python step.
+#   - To change the allowed commit types, edit release-please-config.json
+#   - Git's auto Merge/fixup!/squash!/amend! commits are always accepted
+#     (squash merge typically erases them). To also accept auto
+#     Revert/Reapply commits, add under "with:":
+#       allow-revert-commits: 'true' on the validation step.
+
+name: Lint Commit Messages
+
+on: [pull_request]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  lint-commits:
+    name: lint-commits / check-commit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: @@GUIDELINE_REPOSITORY@@/.github/actions/verify-release-pr@@@GUIDELINE_REF@@
+        id: release
+      - uses: actions/checkout@v7.0.1
+        if: steps.release.outputs.verified != 'true'
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v7.1.0
+        if: steps.release.outputs.verified != 'true'
+        with:
+          python-version: '3.10'
+      - uses: @@GUIDELINE_REPOSITORY@@/.github/actions/validate-commit-messages@@@GUIDELINE_REF@@
+        if: steps.release.outputs.verified != 'true'

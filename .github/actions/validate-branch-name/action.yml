@@ -1,0 +1,34 @@
+name: Validate Branch Name
+description: >-
+  Validate that a branch name follows the <type>/<issue-number>-<description>
+  naming convention enforced by scripts/validate-branch-name.sh. The script
+  ships inside this action's repository copy, so callers need no checkout of
+  the guideline repository and no token — resolving the action is enough.
+
+inputs:
+  branch-name:
+    description: >-
+      Branch name to validate. Defaults to the pull request's head branch
+      (github.head_ref) when omitted.
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Validate branch name
+      shell: bash
+      env:
+        BRANCH_NAME: ${{ inputs.branch-name || github.head_ref }}
+      run: |
+        set -euo pipefail
+        if [ -z "$BRANCH_NAME" ]; then
+          echo "Error: no branch name to validate" >&2
+          echo "Run this action on a pull_request event, or pass the" >&2
+          echo "branch-name input explicitly for other event types." >&2
+          exit 1
+        fi
+        echo "Branch name: $BRANCH_NAME"
+        # Invoke via bash rather than relying on the execute bit so the
+        # script runs the same way from an action archive as from a checkout.
+        bash "$GITHUB_ACTION_PATH/../../../scripts/validate-branch-name.sh" "$BRANCH_NAME"

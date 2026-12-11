@@ -1,0 +1,15 @@
+name: Verify Release Please pull request
+description: Verify that the default-branch release workflow recorded the PR author and head commit.
+outputs:
+  verified:
+    description: Whether the release workflow recorded this PR, author, and head.
+    value: ${{ steps.verify.outputs.verified }}
+runs:
+  using: composite
+  steps:
+    - name: Verify release workflow record
+      id: verify
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: bash "$GITHUB_ACTION_PATH/verify.sh"

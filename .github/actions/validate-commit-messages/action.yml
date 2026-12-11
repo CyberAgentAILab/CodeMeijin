@@ -1,0 +1,97 @@
+name: Validate Commit Messages
+description: >-
+  Validate that every commit in a pull request uses a commit type listed in
+  the caller repository's release-please-config.json (changelog-sections).
+  The validator script ships inside this action's repository copy, so callers
+  only need permission to resolve the action itself — the job's GITHUB_TOKEN
+  never has to check out the guideline repository.
+
+inputs:
+  allow-revert-commits:
+    description: >-
+      Accept git's auto-generated Revert/Reapply commit subjects. Leave
+      'false' (the default) to reject them: Release Please ignores raw
+      Revert/Reapply subjects, so a squash-merged revert would skip the
+      changelog and version bump. Rewrite them as revert:/feat:/fix: instead.
+    required: false
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    # Fail fast with actionable errors: without these checks a missing config
+    # or interpreter surfaces as a python/git traceback that does not say what
+    # the caller forgot to set up. The lint-commit-reusable.yml workflow
+    # guarantees these preconditions, but the action is also usable directly.
+    - name: Verify prerequisites
+      shell: bash
+      run: |
+        if [ ! -f "release-please-config.json" ]; then
+          echo "Error: release-please-config.json not found in the workspace root" >&2
+          echo "It defines the allowed commit types (the source of truth)." >&2
+          echo "Check out the repository before running this action, and run the" >&2
+          echo "setup script to generate configuration files if it is missing." >&2
+          exit 1
+        fi
+        if ! command -v python3 >/dev/null; then
+          echo "Error: python3 not found on PATH" >&2
+          echo "Run actions/setup-python (Python 3.10+) before this action." >&2
+          exit 1
+        fi
+        # The validator uses Python 3.10+ syntax (e.g. "str | None"), which an
+        # older interpreter reports as a SyntaxError traceback, not a version
+        # problem.
+        if ! python3 -c 'import sys; raise SystemExit(sys.version_info < (3, 10))'; then
+          echo "Error: found $(python3 --version 2>&1) but the validator needs Python 3.10+" >&2
+          echo "Run actions/setup-python with python-version 3.10 or newer." >&2
+          exit 1
+        fi
+
+    - name: Validate commit messages
+      shell: bash
+      env:
+        BASE_REF: ${{ github.base_ref }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        ALLOW_REVERT: ${{ inputs.allow-revert-commits }}
+      run: |
+        set -euo pipefail
+        # On pull_request the checkout is a synthetic merge ref whose tip is a
+        # "Merge ..." commit. Validate the PR branch range directly
+        # (base.sha..head.sha) so that merge ref never enters the range, while
+        # real commits — including developer merge commits — still do.
+        # Outside pull_request (e.g. workflow_dispatch) the PR context is
+        # empty, so fall back to the repository default branch rather than
+        # producing an invalid "origin/..HEAD" range.
+        base_branch="${BASE_REF:-$DEFAULT_BRANCH}"
+        if [ -z "$BASE_SHA" ] && [ -z "$base_branch" ]; then
+          echo "Error: cannot determine the base revision for the commit range" >&2
+          echo "(no pull-request base SHA, base ref, or default branch available)" >&2
+          exit 2
+        fi
+        base_rev="${BASE_SHA:-origin/$base_branch}"
+        head_rev="${HEAD_SHA:-HEAD}"
+        # A shallow checkout (actions/checkout defaults to fetch-depth: 1)
+        # lacks the base commit, and the resulting git error would not say so.
+        for revision in "$base_rev" "$head_rev"; do
+          if ! git rev-parse --verify --quiet "$revision^{commit}" >/dev/null; then
+            echo "Error: revision '$revision' is not resolvable in this checkout" >&2
+            echo "Check out the repository with fetch-depth: 0 before this action" >&2
+            echo "so the full history of the pull request range is available." >&2
+            exit 1
+          fi
+        done
+        validator_args=(
+          --config release-please-config.json
+          --base "$base_rev"
+          --head "$head_rev"
+        )
+        if [ "$ALLOW_REVERT" = "true" ]; then
+          validator_args+=(--allow-revert-commits)
+        fi
+        # GITHUB_ACTION_PATH is this action's directory inside the repository
+        # copy GitHub downloads when resolving the action, so the validator is
+        # three levels up regardless of which repository runs the workflow.
+        python3 "$GITHUB_ACTION_PATH/../../../scripts/validate_commit_messages.py" \
+          "${validator_args[@]}"

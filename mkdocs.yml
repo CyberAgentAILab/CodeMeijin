@@ -1,0 +1,124 @@
+# Zensical reads this MkDocs-compatible configuration.
+site_name: Coding Guidelines
+site_description: Coding guidelines for Python and TypeScript, focused on readability and maintainability
+site_author: CyberAgent AI Lab
+site_url: https://cyberagentailab.github.io/CodeMeijin/
+
+# Zensical renders this in the footer of every page, which is where a CC BY
+# 4.0 attribution notice has to be visible for a reader who arrives at a
+# single guideline rather than at the repository.
+copyright: >
+  &copy; 2025–2026 CyberAgent AI Lab &mdash;
+  prose <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,
+  code <a href="https://github.com/CyberAgentAILab/CodeMeijin/blob/main/LICENSE">MIT</a>
+
+repo_name: CyberAgentAILab/CodeMeijin
+repo_url: https://github.com/CyberAgentAILab/CodeMeijin
+
+docs_dir: 'docs'
+site_dir: 'site'
+
+# docs/changelog.md is one line that includes the root CHANGELOG.md, which lies
+# outside docs_dir. Without this, `zensical serve` never reloads when a release
+# rewrites the changelog.
+watch:
+  - CHANGELOG.md
+
+theme:
+  variant: classic
+  palette:
+    # Light mode
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    # Dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang: en
+
+markdown_extensions:
+  - admonition
+  - codehilite
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      # base_path is the repository root, so docs/changelog.md can include the
+      # root CHANGELOG.md. check_paths turns an include of a missing file into
+      # a build failure instead of a page that silently renders the directive.
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Philosophy: philosophy.md
+  - Shared Principles:
+    - Overview: principles/README.md
+    - Goal: principles/goal.md
+    - Function Design: principles/function_design.md
+    - Code Structure: principles/code_structure.md
+    - Module Organization: principles/module_organization.md
+    - Module Naming: principles/module_naming.md
+    - Testing: principles/testing.md
+    - Specification SSoT: principles/specification_ssot.md
+    - Logging: principles/logging.md
+  - Python Guidelines:
+    - Overview: python/README.md
+    - Coding:
+      - Function Design: python/coding/function_design.md
+      - Code Structure: python/coding/code_structure.md
+      - Module Organization: python/coding/module_organization.md
+      - Formatting and Style: python/coding/formatting_and_style.md
+      - Testing: python/coding/testing.md
+      - Executable Specifications: python/coding/executable_specifications.md
+    - Operations:
+      - Logging: python/operations/logging.md
+  - TypeScript Guidelines:
+    - Overview: typescript/README.md
+    - Coding:
+      - Function Design: typescript/coding/function_design.md
+      - Code Structure: typescript/coding/code_structure.md
+      - Module Organization: typescript/coding/module_organization.md
+      - TypeScript Specific: typescript/coding/typescript_specific.md
+      - Testing and Quality: typescript/coding/testing_and_quality.md
+    - Operations:
+      - API Endpoint Management: typescript/operations/api_endpoint_management.md
+      - Logging: typescript/operations/logging.md
+  - Git Guidelines:
+    - Overview: git/README.md
+    - Workflow: git/workflow.md
+    - Setup Validation: git/setup-validation.md
+  - Quality Assessment:
+    - Smell Taxonomy: smells/README.md
+    - Transformations: transformations/README.md
+    - Rule Registry Schema: quality-assessment/rule_registry_schema.md
+  - Changelog: changelog.md

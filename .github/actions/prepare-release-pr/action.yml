@@ -1,0 +1,50 @@
+name: Prepare Release Please pull request
+description: Verify the release PR head when recording its author and update uv.lock when requested.
+inputs:
+  pull-request:
+    description: Pull request JSON returned by Release Please.
+    default: ''
+  verify-author:
+    description: Whether to verify the PR author's identity and head commit.
+    default: 'false'
+  author-id:
+    description: Authenticated GitHub account ID of the release credential, when recording the author.
+    default: ''
+  update-uv-lock:
+    description: Whether the repository has a uv.lock file to regenerate.
+    default: 'false'
+outputs:
+  number:
+    description: Pull request number confirmed by the author verification.
+    value: ${{ steps.head.outputs.number }}
+  sha:
+    description: Verified pull request head, including a lockfile update if one was pushed.
+    value: ${{ steps.lock.outputs.sha || steps.head.outputs.sha }}
+runs:
+  using: composite
+  steps:
+    - name: Verify the release PR head before using it
+      if: inputs.verify-author == 'true'
+      id: head
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        AUTHOR_ID: ${{ inputs.author-id }}
+        PR_DATA: ${{ inputs.pull-request }}
+      run: bash "$GITHUB_ACTION_PATH/verify-head.sh"
+
+    - name: Set up uv
+      if: inputs.update-uv-lock == 'true'
+      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      with:
+        # Match the Python version in pyproject.toml when regenerating uv.lock.
+        python-version: '3.13'
+
+    - name: Update uv.lock on release PR
+      if: inputs.update-uv-lock == 'true'
+      id: lock
+      shell: bash
+      env:
+        PR_DATA: ${{ inputs.pull-request }}
+        VERIFIED_HEAD: ${{ steps.head.outputs.sha }}
+      run: bash "$GITHUB_ACTION_PATH/update-uv-lock.sh"

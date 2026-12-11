@@ -1,0 +1,308 @@
+# Test Setup Script
+#
+# This workflow tests the setup-derivative-repo.sh script to ensure it generates
+# correct configuration files and workflows for derivative repositories.
+#
+# It runs a matrix of test scenarios covering:
+# - Different project types (simple, python, node, go, rust)
+# - Different configurations (with/without releases, with git tags, idempotency)
+# - Edge cases and negative tests
+#
+# Tests are triggered on changes to:
+# - Setup scripts
+# - Workflow files
+# - Configuration templates
+# - Test scripts themselves
+
+name: Test Setup Script
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - '.github/actions/prepare-release-pr/**'
+      - '.github/actions/verify-release-pr/**'
+      - '.github/workflows/**'
+      - 'release-please-config.json'
+      - '.github/tests/**'
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/**'
+      - '.github/actions/prepare-release-pr/**'
+      - '.github/actions/verify-release-pr/**'
+      - '.github/workflows/**'
+      - 'release-please-config.json'
+      - '.github/tests/**'
+
+permissions:
+  contents: read
+
+jobs:
+  test-setup-script:
+    name: Test ${{ matrix.scenario.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario:
+          # Simple project (default settings)
+          - name: "simple-default"
+            args: ""
+            check_release: "true"
+            expected_type: "simple"
+            expected_package: ""
+            expected_version: "0.1.0"
+
+          # Python project with custom package name
+          - name: "python-project"
+            args: "--type python --package mylib"
+            check_release: "true"
+            expected_type: "python"
+            expected_package: "mylib"
+            expected_version: "0.1.0"
+
+          # Node.js project
+          - name: "node-project"
+            args: "--type node --package myapp"
+            check_release: "true"
+            expected_type: "node"
+            expected_package: "myapp"
+            expected_version: "0.1.0"
+
+          # Go project
+          - name: "go-project"
+            args: "--type go --package myservice"
+            check_release: "true"
+            expected_type: "go"
+            expected_package: "myservice"
+            expected_version: "0.1.0"
+
+          # Rust project
+          - name: "rust-project"
+            args: "--type rust --package mycrate"
+            check_release: "true"
+            expected_type: "rust"
+            expected_package: "mycrate"
+            expected_version: "0.1.0"
+
+          # Python project that also opts into the quality-check workflow
+          - name: "python-quality"
+            args: "--type python --package qlib --with-python-quality"
+            check_release: "true"
+            check_quality: "true"
+            expected_type: "python"
+            expected_package: "qlib"
+            expected_version: "0.1.0"
+
+          # Skip releases mode (only commit linting)
+          - name: "skip-releases"
+            args: "--skip-releases"
+            check_release: "false"
+            expected_type: "simple"
+            expected_package: ""
+            expected_version: "0.1.0"
+
+          # Version detection from git tags
+          - name: "with-git-tags"
+            args: ""
+            check_release: "true"
+            expected_type: "simple"
+            expected_package: ""
+            expected_version: "1.2.3"
+            setup_tags: "true"
+
+          # Idempotency test (run script twice)
+          - name: "idempotency"
+            args: "--type python --package testlib"
+            check_release: "true"
+            expected_type: "python"
+            expected_package: "testlib"
+            expected_version: "0.1.0"
+            run_twice: "true"
+
+    steps:
+      - name: Checkout guideline repo
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          path: guideline
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: |
+          pip install pyyaml
+
+      - name: Create mock repository
+        run: |
+          mkdir -p mock-repo
+          cd mock-repo
+
+          # Initialize git repo
+          git init
+          git config user.name "Test User"
+          git config user.email "test@example.com"
+
+          # Create initial commit
+          echo "# Test Repo" > README.md
+          git add README.md
+          git commit -m "chore: initial commit"
+
+          # Setup tags if needed
+          if [ "${{ matrix.scenario.setup_tags }}" = "true" ]; then
+            git tag v${{ matrix.scenario.expected_version }}
+          fi
+
+          # Link guideline as submodule path (simulate submodule)
+          ln -s ../guideline coding_guideline
+
+      - name: Run setup script (first time)
+        working-directory: mock-repo
+        run: |
+          ../guideline/scripts/setup-derivative-repo.sh ${{ matrix.scenario.args }}
+
+      - name: Run setup script (second time for idempotency test)
+        if: matrix.scenario.run_twice == 'true'
+        working-directory: mock-repo
+        run: |
+          # Should not fail and should skip existing files
+          ../guideline/scripts/setup-derivative-repo.sh ${{ matrix.scenario.args }} || {
+            echo "ERROR: Second run should not fail (idempotency)"
+            exit 1
+          }
+
+      - name: Make test scripts executable
+        run: |
+          chmod +x guideline/.github/tests/*.sh
+
+      - name: Validate file existence
+        working-directory: mock-repo
+        run: |
+          ../guideline/.github/tests/validate-files.sh \
+            --check-release=${{ matrix.scenario.check_release }} \
+            --check-quality=${{ matrix.scenario.check_quality || 'false' }}
+
+      - name: Validate file syntax
+        working-directory: mock-repo
+        run: |
+          ../guideline/.github/tests/validate-syntax.sh
+
+      - name: Validate file content
+        working-directory: mock-repo
+        run: |
+          ../guideline/.github/tests/validate-content.sh \
+            --scenario=${{ matrix.scenario.name }} \
+            --args="${{ matrix.scenario.args }}" \
+            --expected-version=${{ matrix.scenario.expected_version }}
+
+      - name: Test commit linting
+        working-directory: mock-repo
+        run: |
+          ../guideline/.github/tests/test-commit-linting.sh
+
+      - name: Test release workflow
+        if: matrix.scenario.check_release == 'true'
+        working-directory: mock-repo
+        run: |
+          ../guideline/.github/tests/test-release-workflow.sh
+
+      - name: Test branch name validation
+        working-directory: mock-repo
+        run: |
+          ../guideline/.github/tests/test-branch-name-validation.sh
+
+      - name: Test derivative branch workflow
+        working-directory: mock-repo
+        run: |
+          ../guideline/.github/tests/test-derivative-branch-workflow.sh
+
+      - name: Test GitHub configuration
+        if: matrix.scenario.name == 'python-quality'
+        run: bash guideline/.github/tests/test-configure-github.sh
+
+      - name: Test release PR verification
+        if: matrix.scenario.name == 'python-quality'
+        run: bash guideline/.github/tests/test-release-pr-verification.sh
+
+      - name: Test release PR preparation
+        if: matrix.scenario.name == 'python-quality'
+        run: bash guideline/.github/tests/test-prepare-release-pr.sh
+
+      - name: Display generated files (for debugging)
+        if: always()
+        working-directory: mock-repo
+        run: |
+          echo "=== Generated workflow files ==="
+          find .github/workflows -name "*.yml" -exec echo "--- {} ---" \; -exec cat {} \;
+          echo ""
+          echo "=== Generated config files ==="
+          if [ -f release-please-config.json ]; then
+            echo "--- release-please-config.json ---"
+            cat release-please-config.json
+          fi
+          if [ -f .release-please-manifest.json ]; then
+            echo "--- .release-please-manifest.json ---"
+            cat .release-please-manifest.json
+          fi
+
+  test-negative-cases:
+    name: Test negative cases
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout guideline repo
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          path: guideline
+
+      - name: Test script exists and is executable
+        run: |
+          if [ -x guideline/scripts/setup-derivative-repo.sh ]; then
+            echo "✓ Setup script is executable"
+          else
+            echo "✗ Setup script is not executable"
+            exit 1
+          fi
+
+      - name: Test missing guideline repo
+        run: |
+          mkdir mock-repo
+          cd mock-repo
+          git init
+          git config user.name "Test User"
+          git config user.email "test@example.com"
+
+          # Remove release-please-config.json to simulate missing/corrupted guideline
+          rm -f ../guideline/release-please-config.json
+
+          # Try to run script without valid guideline structure (should fail)
+          if ../guideline/scripts/setup-derivative-repo.sh 2>&1 | grep -q "Cannot find"; then
+            echo "✓ Correctly failed with missing guideline error"
+          else
+            echo "✗ Should have failed with missing guideline error"
+            exit 1
+          fi
+
+  test-summary:
+    name: test-summary
+    runs-on: ubuntu-latest
+    needs: [test-setup-script, test-negative-cases]
+    if: always()
+    steps:
+      - name: Check test results
+        run: |
+          if [[ "${{ needs.test-setup-script.result }}" == success ]] && \
+             [[ "${{ needs.test-negative-cases.result }}" == success ]]; then
+            echo "✓ All tests passed!"
+            exit 0
+          else
+            echo "✗ Some tests failed"
+            echo "  test-setup-script: ${{ needs.test-setup-script.result }}"
+            echo "  test-negative-cases: ${{ needs.test-negative-cases.result }}"
+            exit 1
+          fi

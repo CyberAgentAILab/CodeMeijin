@@ -1,0 +1,24 @@
+Coding guidelines: apply these rules when writing or reviewing code. For a matching rule, read docs/smells/SMELL-<ID>.md inside the plugin before fixing it. Read .claude/rules/quality-checklist.md inside the plugin for function structure rules.
+
+SMELL-C1 [CRITICAL] Oversized Function: A function body holds more than 10 statements.
+SMELL-C3 [CRITICAL] Mutable Member State: A class member is assigned or mutated outside the construction phase, by reassignment, item assignment, augmented assignment or a mutating call.
+SMELL-C4 [CRITICAL] Deep Call Chain: A call chain passes through one or more pure delegators, functions that exist only to forward a call, before reaching the code that does real work, spanning 3 or more functions in total.
+SMELL-H1 [HIGH] Excessive Arguments: A function takes more than 5 parameters.
+SMELL-H2 [HIGH] Deep Nesting: Control flow is nested 3 or more levels deep inside a function, where one level is one fact the reader must hold to know a line runs.
+SMELL-H3 [HIGH] Variable Purpose Drift: A variable is reassigned to hold semantically different data, so its type or its meaning changes across reassignments.
+SMELL-H4 [HIGH] Single Responsibility Violation: A function name contains `and`, or a function body holds several comment sections naming different phases.
+SMELL-H5 [HIGH] Deep Inheritance: A class hierarchy has more than 2 levels of inheritance.
+SMELL-H6 [HIGH] Artificial Parameter Grouping: A function's declared dependency is larger than what it uses: an options object groups unrelated parameters, or the function reads only a few fields of a large object it receives.
+SMELL-H7 [HIGH] Exception Swallowing: A block catching a broad exception type either does nothing or only logs the error without re-raising, so execution continues in an undefined state.
+SMELL-H8 [HIGH] Boolean Control Flag: A function takes a boolean argument that selects between two unrelated logic paths with no shared code between the branches.
+SMELL-H10 [HIGH] Guard Logic as Expression: Guard or validation logic is written as an expression instead of as early returns: a ternary with a guard predicate and a constant fallback, a branch chain that only assigns one variable and returns it, or a ternary nested in another ternary.
+SMELL-H11 [HIGH] Schema-Keyed Dict Return: A function returns a key-value mapping whose keys are a fixed code-time schema rather than runtime data.
+SMELL-H12 [HIGH] Tautological Test (Oracle from the Implementation): A test's expected value is copied from, or computed by running, the implementation under test, or it is a golden value no human approved as a specification.
+SMELL-H13 [HIGH] Extensional-Only Specification: A data-transformation or algorithmic unit over an unbounded or large input domain is specified by example-based cases only, where a universal law or a type could state the general rule.
+SMELL-M1 [MEDIUM] Abbreviated Names: A variable or a function uses an abbreviation or a single letter instead of a full descriptive name, outside a binding whose every use fits inside one expression.
+SMELL-M2 [MEDIUM] Type Dispatch: A function inspects the runtime type of an argument to give different behavior per type.
+SMELL-M3 [MEDIUM] Missing Type Annotations: typescript: A function is missing a parameter type or a return type annotation.
+SMELL-M4 [MEDIUM] Magic Values: A literal value appears in code where a name would tell the reader what it means.
+SMELL-M5 [MEDIUM] Vague Function Name: A function name uses a generic verb prefix — `process`, `handle`, `do`, `run`, `manage`, `execute`, `perform` — without a qualifier naming the specific operation.
+SMELL-M6 [MEDIUM] What/How Comment: An inline comment restates what the adjacent code does or how it works instead of why the decision was made.
+SMELL-M7 [MEDIUM] Generic Module or Directory Name: A module or a directory is named with a generic term — `common`, `shared`, `utils`, `helpers`, `misc`, `base`, `lib`, `core` — that names a category rather than the functionality it holds.

@@ -1,0 +1,52 @@
+- name: feat
+  color: "0e8a16"
+  description: New functionality
+
+- name: fix
+  color: "d73a4a"
+  description: Something isn't working
+
+- name: docs
+  color: "0075ca"
+  description: Documentation improvements
+
+- name: style
+  color: "c5def5"
+  description: Code style/formatting
+
+- name: refactor
+  color: "fbca04"
+  description: Code restructuring
+
+- name: perf
+  color: "5319e7"
+  description: Performance improvements
+
+- name: test
+  color: "006b75"
+  description: Test additions or fixes
+
+- name: build
+  color: "f9d0c4"
+  description: Build system changes
+
+- name: ci
+  color: "d4c5f9"
+  description: CI/CD pipeline changes
+
+- name: chore
+  color: "bfdadc"
+  description: Maintenance tasks
+
+- name: revert
+  color: "d93f0b"
+  description: Reverts a previous commit
+
+# Release Please finds its release pull request by these two labels.
+- name: "autorelease: pending"
+  color: "ededed"
+  description: Release pull request that Release Please has not released yet
+
+- name: "autorelease: tagged"
+  color: "fef2c0"
+  description: Release pull request that Release Please has released

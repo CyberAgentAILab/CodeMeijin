@@ -1,0 +1,58 @@
+# Lychee link checker configuration
+# See: https://github.com/lycheeverse/lychee#configuration-file
+
+# Check local files
+include_verbatim = false
+
+# Maximum number of concurrent network requests
+# Reduced to avoid GitHub API rate limiting
+max_concurrency = 5
+
+# Accept status codes
+accept = [200, 204, 301, 302, 403, 429]
+
+# Timeout for network requests (in seconds)
+timeout = 20
+
+# Number of retries
+max_retries = 3
+
+# Delay between retries (in seconds) to avoid rate limiting
+retry_wait_time = 2
+
+# Exclude patterns (regex)
+exclude = [
+    # Skip localhost and example domains
+    "^https?://localhost",
+    "^https?://127\\.0\\.0\\.1",
+    "^https?://example\\.(com|org)",
+    # IEEE DOIs redirect to ieeexplore.ieee.org, which answers automated
+    # clients with 202 Accepted and no page. Accepting 202 everywhere would
+    # hide real failures on other sites, so only this DOI prefix is skipped.
+    "^https://doi\\.org/10\\.1109/",
+]
+
+# Include patterns (regex for file paths)
+include = ["\\.md$"]
+
+# The prose fragments rules/*_prose.md are spliced into .claude/rules/, and
+# their relative links resolve from there. The generated documents are checked
+# in place, so the fragments are skipped rather than reported as broken. The
+# pattern is a regex over the path; "rules/" would match .claude/rules/ too.
+exclude_path = ["_prose\\.md$"]
+
+# Validate intra-doc heading anchors (e.g. `file.md#section`), not just that the
+# target file exists. Off by default; without it lychee silently accepts anchors
+# that no longer resolve after a heading is renamed. `anchor-only` checks
+# `#section` fragments and skips `#:~:text=` scroll-to-text fragments. Applies to
+# local files only — remote URL fragments are not resolved.
+include_fragments = "anchor-only"
+
+# Exclude link-local addresses
+exclude_link_local = true
+
+# Exclude private IP addresses
+exclude_private = true
+
+# Check mail addresses (replaces `exclude_mail = false`, removed in lychee 0.15)
+include_mail = true

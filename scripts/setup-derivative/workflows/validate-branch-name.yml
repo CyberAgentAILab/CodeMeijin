@@ -1,0 +1,38 @@
+# Branch Name Validation
+#
+# This workflow validates that all branch names follow the naming convention:
+#   <type>/<issue-number>-<short-description>
+#
+# Valid types: see https://github.com/@@GUIDELINE_REPOSITORY@@/blob/@@GUIDELINE_REF@@/config/branch-types.json
+#
+# Examples of valid branch names:
+#   - feat/42-user-authentication
+#   - fix/123-database-connection
+#   - docs/5-update-readme
+#   - refactor/8-simplify-validation
+#
+# This validation ensures:
+#   - Clear traceability between branches and GitHub issues
+#   - Consistent naming across the team
+#   - Automatic linking of branches to issues
+#
+name: Validate Branch Name
+
+on: [pull_request]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  validate:
+    name: validate / validate-branch-name
+    runs-on: ubuntu-latest
+    steps:
+      - uses: @@GUIDELINE_REPOSITORY@@/.github/actions/verify-release-pr@@@GUIDELINE_REF@@
+        id: release
+      - name: Validate branch name
+        if: >-
+          ${{ steps.release.outputs.verified != 'true' &&
+            github.event.pull_request.user.login != 'dependabot[bot]' }}
+        uses: @@GUIDELINE_REPOSITORY@@/.github/actions/validate-branch-name@@@GUIDELINE_REF@@

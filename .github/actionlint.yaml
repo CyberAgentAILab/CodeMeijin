@@ -1,0 +1,6 @@
+# actionlint rejects GitHub's self-repository action syntax (rhysd/actionlint#711).
+# gh actions-lock --verify checks these paths and their transitive dependencies.
+paths:
+  .github/workflows/*.yml:
+    ignore:
+      - '^specifying action "\$/\.github/actions/(check-python-quality|prepare-release-pr|validate-commit-messages|validate-branch-name|validate-pr-title|verify-release-pr)" in invalid format because ref is missing\.'

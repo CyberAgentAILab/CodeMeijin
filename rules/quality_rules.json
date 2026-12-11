@@ -1,0 +1,300 @@
+{
+  "smells": {
+    "SMELL-C1": {
+      "status": "active",
+      "name": "Oversized Function",
+      "severity": "CRITICAL",
+      "rule": "A function body holds more than {statement_limit} statements.",
+      "fix": "Split the function by phase, so each responsibility is a function of its own.",
+      "measure": "statements_in_function_body",
+      "parameters": {
+        "statement_limit": "positive_integer"
+      },
+      "fix_ref": [
+        "T1"
+      ]
+    },
+    "SMELL-C2": {
+      "status": "retired",
+      "retired_in": "9.0.0",
+      "absorbed_by": "SMELL-H2"
+    },
+    "SMELL-C3": {
+      "status": "active",
+      "name": "Mutable Member State",
+      "severity": "CRITICAL",
+      "rule": "A class member is assigned or mutated outside the construction phase, by reassignment, item assignment, augmented assignment or a mutating call.",
+      "fix": "Set each member once at construction; return data from methods and pass it on as an explicit argument.",
+      "fix_ref": [
+        "T5"
+      ]
+    },
+    "SMELL-C4": {
+      "status": "active",
+      "name": "Deep Call Chain",
+      "severity": "CRITICAL",
+      "rule": "A call chain passes through one or more pure delegators, functions that exist only to forward a call, before reaching the code that does real work, spanning {chain_limit} or more functions in total.",
+      "fix": "Flatten the chain into one orchestrator that calls the utility functions directly.",
+      "measure": "functions_in_delegation_chain",
+      "parameters": {
+        "chain_limit": "positive_integer"
+      },
+      "fix_ref": [
+        "T4"
+      ]
+    },
+    "SMELL-H1": {
+      "status": "active",
+      "name": "Excessive Arguments",
+      "severity": "HIGH",
+      "rule": "A function takes more than {parameter_limit} parameters.",
+      "fix": "Split the function by responsibility, or extract an operation applied to each argument alike as a single-argument utility.",
+      "measure": "parameters_in_signature",
+      "parameters": {
+        "parameter_limit": "positive_integer"
+      },
+      "fix_ref": [
+        "T14",
+        "T12"
+      ]
+    },
+    "SMELL-H2": {
+      "status": "active",
+      "name": "Deep Nesting",
+      "severity": "HIGH",
+      "rule": "Control flow is nested {nesting_limit} or more levels deep inside a function, where one level is one fact the reader must hold to know a line runs.",
+      "fix": "Turn each error condition into an early return at the top of the function, and name a compound condition with a predicate function.",
+      "measure": "enclosing_conjuncts",
+      "parameters": {
+        "nesting_limit": "positive_integer"
+      },
+      "fix_ref": [
+        "T3"
+      ]
+    },
+    "SMELL-H3": {
+      "status": "active",
+      "name": "Variable Purpose Drift",
+      "severity": "HIGH",
+      "rule": "A variable is reassigned to hold semantically different data, so its type or its meaning changes across reassignments.",
+      "fix": "Introduce a new descriptively named variable for each distinct value.",
+      "fix_ref": [
+        "T7"
+      ]
+    },
+    "SMELL-H4": {
+      "status": "active",
+      "name": "Single Responsibility Violation",
+      "severity": "HIGH",
+      "rule": "A function name contains `and`, or a function body holds several comment sections naming different phases.",
+      "fix": "Extract each responsibility into its own function.",
+      "fix_ref": [
+        "T1"
+      ]
+    },
+    "SMELL-H5": {
+      "status": "active",
+      "name": "Deep Inheritance",
+      "severity": "HIGH",
+      "rule": "A class hierarchy has more than {depth_limit} levels of inheritance.",
+      "fix": "Flatten the hierarchy to at most {depth_limit} levels, and prefer composition over inheritance.",
+      "measure": "inheritance_depth",
+      "parameters": {
+        "depth_limit": "positive_integer"
+      },
+      "fix_ref": [
+        "T8"
+      ]
+    },
+    "SMELL-H6": {
+      "status": "active",
+      "name": "Artificial Parameter Grouping",
+      "severity": "HIGH",
+      "rule": "A function's declared dependency is larger than what it uses: an options object groups unrelated parameters, or the function reads only a few fields of a large object it receives.",
+      "fix": "Pass each parameter explicitly, or pass only the fields the function reads.",
+      "fix_ref": [
+        "T6",
+        "T13"
+      ]
+    },
+    "SMELL-H7": {
+      "status": "active",
+      "name": "Exception Swallowing",
+      "severity": "HIGH",
+      "rule": "A block catching a broad exception type either does nothing or only logs the error without re-raising, so execution continues in an undefined state.",
+      "fix": "Catch specific exception types; where a broad catch is needed for logging, re-raise the error afterwards."
+    },
+    "SMELL-H8": {
+      "status": "active",
+      "name": "Boolean Control Flag",
+      "severity": "HIGH",
+      "rule": "A function takes a boolean argument that selects between two unrelated logic paths with no shared code between the branches.",
+      "fix": "Split the function into two functions whose names state each behavior.",
+      "fix_ref": [
+        "T10"
+      ]
+    },
+    "SMELL-H10": {
+      "status": "active",
+      "name": "Guard Logic as Expression",
+      "severity": "HIGH",
+      "rule": "Guard or validation logic is written as an expression instead of as early returns: a ternary with a guard predicate and a constant fallback, a branch chain that only assigns one variable and returns it, or a ternary nested in another ternary.",
+      "fix": "Convert each guard into an early return, and return directly from each branch.",
+      "fix_ref": [
+        "T16"
+      ]
+    },
+    "SMELL-H11": {
+      "status": "active",
+      "name": "Schema-Keyed Dict Return",
+      "severity": "HIGH",
+      "rule": "A function returns a key-value mapping whose keys are a fixed code-time schema rather than runtime data.",
+      "fix": "Return a record type with named fields, and keep a key-value mapping for keys that are runtime data.",
+      "fix_ref": [
+        "T17"
+      ]
+    },
+    "SMELL-H12": {
+      "status": "active",
+      "name": "Tautological Test (Oracle from the Implementation)",
+      "severity": "HIGH",
+      "rule": "A test's expected value is copied from, or computed by running, the implementation under test, or it is a golden value no human approved as a specification.",
+      "fix": "Derive the expected value from a source independent of the implementation: a reviewed decision table, a property, a contract or a reference model."
+    },
+    "SMELL-H13": {
+      "status": "active",
+      "name": "Extensional-Only Specification",
+      "severity": "HIGH",
+      "rule": "A data-transformation or algorithmic unit over an unbounded or large input domain is specified by example-based cases only, where a universal law or a type could state the general rule.",
+      "fix": "State the general rule as a property, a contract or a type, and keep two or three examples only as anchors; where no universal law exists, keep the by-example specification."
+    },
+    "SMELL-M1": {
+      "status": "active",
+      "name": "Abbreviated Names",
+      "severity": "MEDIUM",
+      "rule": "A variable or a function uses an abbreviation or a single letter instead of a full descriptive name, outside a binding whose every use fits inside one expression.",
+      "fix": "Use a full descriptive name that states the purpose of the value."
+    },
+    "SMELL-M2": {
+      "status": "active",
+      "name": "Type Dispatch",
+      "severity": "MEDIUM",
+      "rule": "A function inspects the runtime type of an argument to give different behavior per type.",
+      "fix": "Write one function per type, and let each caller choose the one it needs.",
+      "fix_ref": [
+        "T9"
+      ]
+    },
+    "SMELL-M3": {
+      "status": "active",
+      "name": "Missing Type Annotations",
+      "severity": "MEDIUM",
+      "rule": "A function is missing a parameter type or a return type annotation.",
+      "fix": "Annotate every parameter and the return type explicitly."
+    },
+    "SMELL-M4": {
+      "status": "active",
+      "name": "Magic Values",
+      "severity": "MEDIUM",
+      "rule": "A literal value appears in code where a name would tell the reader what it means.",
+      "fix": "Extract the value into a named constant, or into an enumeration when it is one of a fixed set of choices.",
+      "fix_ref": [
+        "T11"
+      ]
+    },
+    "SMELL-M5": {
+      "status": "active",
+      "name": "Vague Function Name",
+      "severity": "MEDIUM",
+      "rule": "A function name uses a generic verb prefix — `process`, `handle`, `do`, `run`, `manage`, `execute`, `perform` — without a qualifier naming the specific operation.",
+      "fix": "Rename the function with a verb that names the exact operation it performs."
+    },
+    "SMELL-M6": {
+      "status": "active",
+      "name": "What/How Comment",
+      "severity": "MEDIUM",
+      "rule": "An inline comment restates what the adjacent code does or how it works instead of why the decision was made.",
+      "fix": "Rewrite the comment to state the reasoning the code cannot show, such as a constraint, a tradeoff or a rejected alternative, or delete it when the code already says enough.",
+      "fix_ref": [
+        "T15"
+      ]
+    },
+    "SMELL-M7": {
+      "status": "active",
+      "name": "Generic Module or Directory Name",
+      "severity": "MEDIUM",
+      "rule": "A module or a directory is named with a generic term — `common`, `shared`, `utils`, `helpers`, `misc`, `base`, `lib`, `core` — that names a category rather than the functionality it holds.",
+      "fix": "Rename the module or directory after the specific functionality it holds, such as `identity` instead of `common`."
+    }
+  },
+  "transformations": {
+    "T1": {
+      "name": "Long Function Decomposition",
+      "trigger": "A function body holds more statements than its limit, or performs more than one distinct responsibility"
+    },
+    "T2": {
+      "name": "Nested Loop Extraction",
+      "trigger": "A loop sits directly inside another loop"
+    },
+    "T3": {
+      "name": "Deep Nesting Flattening",
+      "trigger": "Control flow is nested as deep as the nesting limit"
+    },
+    "T4": {
+      "name": "Call Chain Flattening",
+      "trigger": "A call chain delegates through as many functions as its limit before reaching real work"
+    },
+    "T5": {
+      "name": "Member Variable Elimination",
+      "trigger": "Mutable state is shared between the methods of a class"
+    },
+    "T6": {
+      "name": "Config Object Decomposition",
+      "trigger": "A configuration object bundles unrelated parameters across several functions"
+    },
+    "T7": {
+      "name": "Variable Purpose Drift Fix",
+      "trigger": "A variable is reassigned with a different meaning"
+    },
+    "T8": {
+      "name": "Deep Inheritance Flattening",
+      "trigger": "A class hierarchy is deeper than the inheritance limit"
+    },
+    "T9": {
+      "name": "Type Dispatch Separation",
+      "trigger": "A function inspects an argument's runtime type to choose behavior"
+    },
+    "T10": {
+      "name": "Control Flag Removal",
+      "trigger": "A boolean argument selects between two unrelated logic paths"
+    },
+    "T11": {
+      "name": "Magic Value Extraction",
+      "trigger": "A literal value appears where a name would tell the reader what it means"
+    },
+    "T12": {
+      "name": "Independent Operation Extraction",
+      "trigger": "A function applies the same operation to several independent arguments"
+    },
+    "T13": {
+      "name": "Partial Object Usage Fix",
+      "trigger": "A function accepts a large object but reads only a few of its fields"
+    },
+    "T14": {
+      "name": "Function Decomposition by Responsibility",
+      "trigger": "A function's parameter count signals that it does too much"
+    },
+    "T15": {
+      "name": "Comment Content Clarification",
+      "trigger": "A comment explains what the code does or how, instead of why"
+    },
+    "T16": {
+      "name": "Guard Expression to Early Returns",
+      "trigger": "Guard or validation logic is written as a ternary or as a branch chain that only assigns"
+    },
+    "T17": {
+      "name": "Schema-Keyed Dict to Record Conversion",
+      "trigger": "A function returns a dict whose keys are a fixed code-time schema"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# Dependabot updates action tags and their workflow lockfile entries together.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    # "/" covers .github/workflows together with the action.yml files, wherever
+    # in the repository they sit — it is not a path filter.
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Wait seven days after a release before proposing it, the same window
+    # pyproject.toml gives Python dependencies, so a compromised or broken
+    # release can be reported before it reaches a pull request here.
+    cooldown:
+      default-days: 7
+    # Dependabot's own subject ("Bump x from 4 to 5") carries no Conventional
+    # Commits type, and lint-commit-reusable.yml rejects a commit without one.
+    # A prefix ending in a letter gets a colon inserted after it, so this
+    # yields "ci: bump ...". Any prefix here has to be a type listed in
+    # release-please-config.json, which is where the allowed types live.
+    commit-message:
+      prefix: "ci"
+    # An existing label from .github/labels.yml. Dependabot creates the label
+    # it is told to apply, and sync-labels.yml deletes labels that file does
+    # not list, so naming a new one here would set the two against each other.
+    labels:
+      - "ci"
+    # No grouping. Every update pending today is a major version, and reading
+    # one set of breaking changes per pull request is the point.
+
+  # Updates the rev of each hook pulled from another repository; the local
+  # hooks run tools that uv.lock pins. The settings match the entry above for
+  # the same reasons.
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "ci"

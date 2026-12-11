@@ -1,0 +1,132 @@
+[project]
+name = "codemeijin"
+version = "10.9.1"
+description = "Comprehensive coding guidelines for Python and TypeScript focused on readability and maintainability"
+readme = "README.md"
+# The wheel and sdist ship tool code and rules/ under MIT. The CC BY 4.0
+# prose in docs/ reaches readers through the documentation site.
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+# tyro turns each CLI into a typed frozen dataclass, so a misspelled field
+# or an impossible --format comparison is a mypy error rather than a runtime
+# AttributeError.
+dependencies = [
+    "cmarkgfm>=2025.10.22",
+    "pyyaml>=6.0.3",
+    "tyro>=1.0.16",
+]
+
+[project.scripts]
+analyze-call-graph = "python_quality_analysis.analyze_call_graph:main"
+check-principles-links = "documentation_architecture.check_principles_links:main"
+check-quality = "python_quality_analysis.check_quality:main"
+check-workflow-permissions = "ci_workflow_configuration.check_workflow_permissions:main"
+count-statements = "python_quality_analysis.statement_counting:main"
+quality-check-hook = "python_quality_analysis.claude_code_hook:main"
+
+[build-system]
+# Hatchling 1.27 defaults to metadata 2.4 for our PEP 639 license fields.
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/ci_workflow_configuration",
+    "src/documentation_architecture",
+    "src/markdown_structure",
+    "src/python_quality_analysis",
+]
+
+# rules/ sits at the repository root because no language owns it, so it is
+# outside the package and the line above leaves it out. An installed checker
+# has no checkout to read it from; this copies it into the package, where
+# registry_files.registry_directory() looks first.
+[tool.hatch.build.targets.wheel.force-include]
+"rules" = "python_quality_analysis/rules"
+
+# Hatchling's sdist ignores the wheel's packages setting and would otherwise
+# take every tracked file, docs/ included, under the MIT-only metadata above.
+# It keeps what the wheel build reads, and nothing more.
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "src/ci_workflow_configuration",
+    "src/documentation_architecture",
+    "src/markdown_structure",
+    "src/python_quality_analysis",
+    "rules",
+    "LICENSE",
+    "README.md",
+    "pyproject.toml",
+]
+
+[dependency-groups]
+dev = [
+    "actionlint-py>=1.7.12.25",
+    "crosshair-tool>=0.0.110",
+    "deal>=4.24.6",
+    "hypothesis>=6.163.1",
+    "markdown>=3.10.1",
+    "mypy>=2.2.0",
+    "pre-commit>=4.7.0",
+    "pytest>=9.0.2",
+    "pytest-codeblocks>=0.17",
+    "ruff>=0.16.9",
+    "types-pyyaml>=6.0.12.20260906",
+    "zensical>=0.0.70",
+    "zizmor>=1.30.1",
+]
+
+[tool.uv]
+# Allow time for compromised or broken registry artifacts to be reported
+# before a dependency update can select them.
+exclude-newer = "7 days"
+# 0.10.0 preserves eligible locked versions when the cutoff changes.
+required-version = ">=0.10.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The normative specifications in spec/ are imported by the differential
+# tests that compare them against the detectors. They ship as source, not
+# as part of the wheel, so the repository root has to be importable.
+# tests/ holds the helpers that test directories share, such as the
+# builder of fake rule IDs.
+pythonpath = [".", "tests"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+
+# cmarkgfm ships no type information.
+[[tool.mypy.overrides]]
+module = ["cmarkgfm", "cmarkgfm.*"]
+ignore_missing_imports = true
+
+# Python-Markdown ships no type information either. One test imports
+# the slug function Zensical builds the site's anchors with, as an oracle.
+[[tool.mypy.overrides]]
+module = ["markdown", "markdown.*"]
+ignore_missing_imports = true
+
+# pytest-codeblocks ships no py.typed marker, but its source carries the
+# annotations doc_code_blocks relies on: CodeBlock is a typed dataclass
+# and extract_from_buffer returns list[CodeBlock].
+[[tool.mypy.overrides]]
+module = ["pytest_codeblocks", "pytest_codeblocks.*"]
+follow_untyped_imports = true
+
+[tool.ruff]
+line-length = 79
+target-version = "py313"
+# Ruff 0.16 also formats the Python blocks in Markdown files. Those
+# blocks are checked by running them (pytest --codeblocks) instead.
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "TID"]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"

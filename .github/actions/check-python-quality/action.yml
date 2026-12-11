@@ -1,0 +1,68 @@
+name: Check Python Quality
+description: >-
+  Run the guideline quality detectors over every tracked Python file in the
+  caller's checkout, and fail when a violation of a rule at the error level
+  is found unless the caller takes the verdict with fail-on-violation. The
+  detector package (python_quality_analysis) ships inside this action's
+  repository copy and is installed from that copy with uv, so callers only
+  need permission to resolve the action itself — the job's GITHUB_TOKEN never
+  has to check out the guideline repository.
+
+inputs:
+  exclude-paths:
+    description: >-
+      Globs for paths to leave unchecked, one per line. Each glob is matched
+      whole against a repository-relative path and against every directory
+      above it, so 'examples/**' skips that entire tree. Derivative repos
+      normally need this for deliberate-violation fixtures and vendored code.
+    required: false
+    default: ''
+  config:
+    description: >-
+      Path, relative to the repository root, of a language file in the shape
+      of the guideline's rules/python.json. The file replaces the shipped
+      rules/python.json whole, so it states every rule threshold the checker
+      uses. Leave empty to use the shipped file.
+    required: false
+    default: ''
+  report-path:
+    description: >-
+      Path, relative to the repository root, to write the JSON report to, in
+      the format of check-quality --format json. The report is printed to the
+      log as well. With no Python file tracked, the file holds an empty
+      violations list. Leave empty to print the text report and write no file.
+    required: false
+    default: ''
+  fail-on-violation:
+    description: >-
+      'true' fails the step when the report has a violation of a rule at the
+      error level. 'false' leaves the verdict to the caller, which reads the
+      file report-path names. An invalid language file, or one written for
+      another guideline version, fails the step either way, because the
+      checker then writes no report.
+    required: false
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    # uv resolves and caches the interpreter itself, so the caller needs no
+    # actions/setup-python step and this action needs no interpreter
+    # precondition check: python_quality_analysis declares
+    # requires-python >=3.13, and uv fetches 3.13 when the runner lacks it.
+    # Direct callers may have no workflow lockfile, so this published action
+    # pins its dependency independently of this repository's lockfile.
+    - name: Install uv
+      uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+
+    - name: Check quality of every tracked Python file
+      shell: bash
+      env:
+        EXCLUDE_PATHS: ${{ inputs.exclude-paths }}
+        LANGUAGE_FILE: ${{ inputs.config }}
+        REPORT_PATH: ${{ inputs.report-path }}
+        FAIL_ON_VIOLATION: ${{ inputs.fail-on-violation }}
+      # The script sits beside this file so a test can run it as the action
+      # does; bash runs it, so it does not depend on the file mode surviving
+      # the download of the action.
+      run: bash "$GITHUB_ACTION_PATH/check-python-quality.sh"

@@ -1,0 +1,8 @@
+# Documentation examples verified as false positives in issue #865.
+# Each entry applies only to the recorded commit, path, rule, and line.
+171b3b48f60afa365df121c1b7711a632a9bd8c4:python/coding/module_organization.md:generic-credential-uri:171
+171b3b48f60afa365df121c1b7711a632a9bd8c4:typescript/coding/module_organization.md:generic-credential-uri:203
+5a4f05f728183cc87b948152308b7670e5de90b5:docs/principles/logging.md:generic-password:37
+ce2584b54a8887438b0e6bb31d39581ee46fa419:docs/principles/logging.md:generic-password:37
+dad9ba6f4a1445692af98419cc52aef27f2babab:docs/python/operations/logging.md:generic-password:146
+f945389d3b13d03b57783abeb5531c1063151727:docs/typescript/coding/configuration.md:generic-credential-uri:226

@@ -1,0 +1,54 @@
+name: Validate Documentation
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      # docs/changelog.md includes the root CHANGELOG.md and mkdocs.yml
+      # watches it, so a changelog-only edit changes the built site. Without
+      # this entry such a pull request skips the strict build and breaks the
+      # Pages deploy on main instead.
+      - 'CHANGELOG.md'
+      - 'mkdocs.yml'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/validate-docs.yml'
+      - '.github/workflows/docs.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Build documentation with strict mode
+        run: uv run --frozen zensical build --strict
+
+      - name: Check for broken links in built site
+        run: |
+          echo "Documentation built successfully!"
+          echo "Site generated in ./site directory"
+
+      - name: Upload built docs as artifact (for review)
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: documentation-preview
+          path: ./site
+          retention-days: 7

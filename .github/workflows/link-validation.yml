@@ -1,0 +1,84 @@
+name: Link Validation
+
+on:
+  push:
+    branches: [main, 'milestone/**']
+  pull_request:
+    branches: [main, 'milestone/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: $/.github/actions/verify-release-pr
+        id: release
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      # This repository's Pages site needs a login, so an anonymous check
+      # of it always fails; the public mirror's site can be checked. The
+      # condition is visibility, not the repository name, because the
+      # mirror sync renames the repository in every file (#869). lychee
+      # reads .lycheeignore from the working directory and adds it to the
+      # exclude list of lychee.toml.
+      - name: Skip the Pages site while the repository is not public
+        if: github.event.repository.visibility != 'public'
+        run: echo '^https://cyberagentailab\.github\.io/CodeMeijin' > .lycheeignore
+
+      # Release Please can refer to the tag it will create after merge.
+      - name: Restore Lychee cache
+        id: lychee-cache
+        if: steps.release.outputs.verified != 'true'
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: .lycheecache
+          key: lychee-${{ hashFiles('lychee.toml', '.github/workflows/link-validation.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: lychee-${{ hashFiles('lychee.toml', '.github/workflows/link-validation.yml') }}-
+
+      - name: Link Checker
+        if: steps.release.outputs.verified != 'true'
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          # Pin lychee so its config schema matches lychee.toml. The
+          # include_fragments = "anchor-only" setting uses enum syntax that
+          # older lychee versions reject as a boolean.
+          lycheeVersion: v0.24.2
+          # Recheck rate limits, access errors, and server errors on later runs.
+          args: >-
+            -vv --host-stats --no-progress --config lychee.toml
+            --cache --max-cache-age 1d --cache-exclude-status '403,429,500..' .
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+
+      # Publish the cache from the default branch so other PRs can restore it.
+      - name: Save Lychee cache
+        if: github.ref == 'refs/heads/main' && steps.release.outputs.verified != 'true'
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: .lycheecache
+          key: ${{ steps.lychee-cache.outputs.cache-primary-key }}
+
+      # lychee passes a blob/main URL into this internal repository even
+      # when the path does not exist: it falls back to the GitHub API,
+      # which only confirms the repository exists. These tests resolve
+      # the same URLs in the checkout. test_file_name_characters.py checks
+      # the path rule those scans rely on. They run here, not only in
+      # pytest.yml, because this workflow has no paths filter: the renamed
+      # or added file can be any file in the repository.
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Resolve own-repository links in the checkout
+        run: >-
+          uv run --frozen --group dev pytest
+          tests/documentation_architecture/test_own_repository_link_scan.py
+          tests/documentation_architecture/test_own_repository_links_resolve.py
+          tests/documentation_architecture/test_file_name_characters.py

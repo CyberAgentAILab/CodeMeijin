@@ -1,0 +1,46 @@
+# Reusable workflow for validating branch names
+# This workflow enforces the branch naming convention: <type>/<issue-number>-<short-description>
+#
+# Usage in derivative repositories:
+#   Add .github/workflows/validate-branch-name.yml that calls this workflow
+#   See: docs/git/setup-validation.md for setup instructions
+
+name: Validate Branch Name (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      release-verified:
+        description: Whether the caller verified the release workflow record for the PR head.
+        type: boolean
+        default: false
+    secrets:
+      CODING_GUIDELINE_TOKEN:
+        description: >-
+          Obsolete — the validation script now ships inside the
+          validate-branch-name composite action, so no token is needed.
+          Still declared so callers that pass it explicitly keep working;
+          the value is never used.
+        required: false
+
+# Reducing the token here also caps the caller's: permissions can be maintained
+# or reduced through a reusable-workflow chain, never elevated. Derivative
+# repositories call this workflow, and the steps below only read the checkout,
+# so the cap costs them nothing. Resolving the bundled composite action does
+# not go through this scope either — the Actions distribution mechanism does it.
+permissions:
+  contents: read
+
+jobs:
+  validate-branch-name:
+    if: ${{ !inputs.release-verified }}
+    runs-on: ubuntu-latest
+    steps:
+      # $/ reads the validator from this workflow's own commit, so callers
+      # need neither a checkout nor a token for this repository.
+      - name: Validate branch name
+        # GitHub sets this login for Dependabot pull requests.
+        if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
+        uses: $/.github/actions/validate-branch-name
+        with:
+          branch-name: ${{ github.head_ref || github.ref_name }}

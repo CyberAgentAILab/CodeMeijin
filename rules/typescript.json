@@ -1,0 +1,56 @@
+{
+  "guideline_version": "10.9.1",
+  "paths": [
+    "**/*.{ts,tsx}"
+  ],
+  "required_rules": [
+    "SMELL-C1",
+    "SMELL-C3",
+    "SMELL-C4",
+    "SMELL-H1",
+    "SMELL-H2",
+    "SMELL-H3",
+    "SMELL-H4",
+    "SMELL-H5",
+    "SMELL-H6",
+    "SMELL-H7",
+    "SMELL-H8",
+    "SMELL-H10",
+    "SMELL-H11",
+    "SMELL-H12",
+    "SMELL-H13",
+    "SMELL-M1",
+    "SMELL-M2",
+    "SMELL-M3",
+    "SMELL-M4",
+    "SMELL-M5",
+    "SMELL-M6",
+    "SMELL-M7"
+  ],
+  "checked_rules": [],
+  "parameters": {
+    "SMELL-C1": {
+      "statement_limit": 10
+    },
+    "SMELL-C4": {
+      "chain_limit": 3
+    },
+    "SMELL-H1": {
+      "parameter_limit": 5
+    },
+    "SMELL-H2": {
+      "nesting_limit": 3
+    },
+    "SMELL-H5": {
+      "depth_limit": 2
+    }
+  },
+  "examples": {},
+  "conventions": {
+    "Line length": "at most 120 characters",
+    "Modules": "ES6 `import` only; `require()` is forbidden",
+    "Exports": "named exports over default exports",
+    "`any`": "not allowed without an explicit written justification",
+    "Compiler": "`strict` mode, plus `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noFallthroughCasesInSwitch` and `noUncheckedIndexedAccess`"
+  }
+}

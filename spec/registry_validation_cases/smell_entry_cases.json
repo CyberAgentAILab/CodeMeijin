@@ -1,0 +1,1234 @@
+{
+  "cases": [
+    {
+      "case": "active_parameterized",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function by responsibility.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "accepted",
+      "decided_by": "measured_quantity_of"
+    },
+    {
+      "case": "active_qualitative",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "accepted",
+      "decided_by": "measured_quantity_of"
+    },
+    {
+      "case": "active_without_fix_ref",
+      "smell_id": "SMELL-M6",
+      "entry": {
+        "status": "active",
+        "name": "What/How Comment",
+        "severity": "MEDIUM",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility."
+      },
+      "verdict": "accepted",
+      "decided_by": "fix_reference_of"
+    },
+    {
+      "case": "rule_with_code_span_underscore",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function's `__init__` takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "accepted",
+      "decided_by": "prose_of"
+    },
+    {
+      "case": "rule_with_code_span_digit",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than `PEP 8` allows.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "accepted",
+      "decided_by": "prose_of"
+    },
+    {
+      "case": "retired_absorbed",
+      "smell_id": "SMELL-C2",
+      "entry": {"status": "retired", "retired_in": "9.0.0", "absorbed_by": "SMELL-H2"},
+      "verdict": "accepted",
+      "decided_by": "RetiredSmell"
+    },
+    {
+      "case": "retired_unabsorbed",
+      "smell_id": "SMELL-C2",
+      "entry": {"status": "retired", "retired_in": "9.0.0"},
+      "verdict": "accepted",
+      "decided_by": "RetiredSmell"
+    },
+    {
+      "case": "smell_id_malformed",
+      "smell_id": "SMELL-X1",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_id_of",
+      "rejection": "smell key does not match SMELL-[CHM][0-9]+"
+    },
+    {
+      "case": "unknown_field",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"],
+        "applies_to": "any value"
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_an_unrecognised_field",
+      "rejection": "unrecognised field: applies_to"
+    },
+    {
+      "case": "status_absent",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "status_of",
+      "rejection": "status is required on every entry"
+    },
+    {
+      "case": "status_unknown",
+      "smell_id": "SMELL-C4",
+      "entry": {"status": "reserved"},
+      "verdict": "rejected",
+      "decided_by": "status_of",
+      "rejection": "status must be active or retired; got reserved"
+    },
+    {
+      "case": "severity_absent",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_severity_disagreeing_with_the_id",
+      "rejection": "severity is required on an active entry"
+    },
+    {
+      "case": "severity_unknown",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "URGENT",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_severity_disagreeing_with_the_id",
+      "rejection": "severity must be CRITICAL, HIGH or MEDIUM; got URGENT"
+    },
+    {
+      "case": "severity_contradicts_id",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "HIGH",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_severity_disagreeing_with_the_id",
+      "rejection": "SMELL-C4 declares HIGH but the C in the ID means CRITICAL"
+    },
+    {
+      "case": "rule_absent",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "text_field_of",
+      "rejection": "rule is required on an active entry"
+    },
+    {
+      "case": "rule_empty",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "rule_sentence_of",
+      "rejection": "rule must not be empty"
+    },
+    {
+      "case": "rule_emphasised",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes **more** parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_emphasis_in_a_sentence",
+      "rejection": "rule must carry no emphasis marker outside a code span; each site adds its own"
+    },
+    {
+      "case": "rule_states_a_number",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more than 5 parameters.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_digit_in_a_sentence",
+      "rejection": "rule must state no number; a language file supplies every value"
+    },
+    {
+      "case": "rule_names_a_language",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A Python function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_one_sentence_naming_a_language",
+      "rejection": "SMELL-C4's rule names the language python; the languages that adopt it are the ones whose files name it"
+    },
+    {
+      "case": "rule_unknown_placeholder",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {line_limit} parameters.",
+        "fix": "Split the function by responsibility.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_placeholders_disagreeing_with_parameters",
+      "rejection": "rule reads a placeholder this entry declares no parameter for"
+    },
+    {
+      "case": "rule_missing_placeholder",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_placeholders_disagreeing_with_parameters",
+      "rejection": "rule reads no placeholder for the declared parameter parameter_limit"
+    },
+    {
+      "case": "rule_stray_brace",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit {.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_stray_brace",
+      "rejection": "rule carries a brace that is not part of a placeholder"
+    },
+    {
+      "case": "rule_placeholder_in_code_span",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters, and `f\"{parameter_limit}\"` counts once.",
+        "fix": "Split the function by responsibility.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_placeholder_in_a_code_span",
+      "rejection": "rule carries text in braces inside or across a code span; a rendering would replace it"
+    },
+    {
+      "case": "rule_undeclared_braces_in_code_span",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function returns `{}` instead of a record.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_placeholder_in_a_code_span",
+      "rejection": "rule carries text in braces inside or across a code span; a rendering would replace it"
+    },
+    {
+      "case": "rule_braces_across_code_spans",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function opens a block with `{` and closes it with `}` far away.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_placeholder_in_a_code_span",
+      "rejection": "rule carries text in braces inside or across a code span; a rendering would replace it"
+    },
+    {
+      "case": "rule_with_code_span_lone_brace",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function opens a block with `{` on its own line.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"]
+      },
+      "verdict": "accepted",
+      "decided_by": "reject_a_placeholder_in_a_code_span"
+    },
+    {
+      "case": "rule_repeats_a_placeholder",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters, so more than {parameter_limit}.",
+        "fix": "Split the function by responsibility.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_placeholders_disagreeing_with_parameters",
+      "rejection": "rule reads the parameter parameter_limit more than once"
+    },
+    {
+      "case": "measure_malformed",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function by responsibility.",
+        "measure": "Parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "measure_of",
+      "rejection": "measure must match [a-z][a-z0-9_]*"
+    },
+    {
+      "case": "parameters_without_measure",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function by responsibility.",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "measured_quantity_of",
+      "rejection": "parameters is permitted only on an entry that declares a measure"
+    },
+    {
+      "case": "measure_without_parameters",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "measure": "parameters_in_signature",
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "measured_quantity_of",
+      "rejection": "a measure declares at least one parameter; a quantity nothing is compared against decides no verdict"
+    },
+    {
+      "case": "parameters_empty",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "measure": "parameters_in_signature",
+        "parameters": {},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "parameter_declarations_of",
+      "rejection": "parameters must declare at least one parameter"
+    },
+    {
+      "case": "parameter_type_unknown",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function by responsibility.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "count"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "parameter_type_of",
+      "rejection": "parameter type must be positive_integer; got count"
+    },
+    {
+      "case": "parameter_name_malformed",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function by responsibility.",
+        "measure": "parameters_in_signature",
+        "parameters": {"ParameterLimit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "parameter_name_of",
+      "rejection": "parameter name must match [a-z][a-z0-9_]*"
+    },
+    {
+      "case": "fix_ref_unknown",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T99"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_fix_reference_to_no_transformation",
+      "rejection": "fix_ref must be a key of transformations; T99 is not one"
+    },
+    {
+      "case": "fix_ref_is_anchor",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["transformation-catalog.md#t4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "fix_reference_id_of",
+      "rejection": "fix_ref must be a transformation ID, not a document anchor"
+    },
+    {
+      "case": "fix_ref_two_transformations",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function by responsibility.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14", "T3"]
+      },
+      "verdict": "accepted",
+      "decided_by": "fix_reference_of"
+    },
+    {
+      "case": "fix_ref_empty",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": []
+      },
+      "verdict": "rejected",
+      "decided_by": "fix_reference_of",
+      "rejection": "fix_ref is present and names no transformation"
+    },
+    {
+      "case": "fix_ref_duplicated",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4", "T4"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_repeat",
+      "rejection": "fix_ref names T4 twice"
+    },
+    {
+      "case": "fix_ref_not_a_string",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [4]
+      },
+      "verdict": "rejected",
+      "decided_by": "sequence_field_of",
+      "rejection": "every entry of fix_ref is a string"
+    },
+    {
+      "case": "active_with_retired_in",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"],
+        "retired_in": "9.0.0"
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_forbidden_field",
+      "rejection": "retired_in is forbidden on an active entry"
+    },
+    {
+      "case": "active_with_absorbed_by",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": ["T4"],
+        "absorbed_by": "SMELL-H2"
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_forbidden_field",
+      "rejection": "absorbed_by is forbidden on an active entry"
+    },
+    {
+      "case": "retired_without_retired_in",
+      "smell_id": "SMELL-C2",
+      "entry": {"status": "retired", "absorbed_by": "SMELL-H2"},
+      "verdict": "rejected",
+      "decided_by": "retired_smell_of",
+      "rejection": "retired_in is required on a retired entry"
+    },
+    {
+      "case": "retired_in_malformed",
+      "smell_id": "SMELL-C2",
+      "entry": {"status": "retired", "retired_in": "9.0", "absorbed_by": "SMELL-H2"},
+      "verdict": "rejected",
+      "decided_by": "version_of",
+      "rejection": "retired_in must read <major>.<minor>.<patch>; got 9.0"
+    },
+    {
+      "case": "absorbed_by_unknown",
+      "smell_id": "SMELL-C2",
+      "entry": {"status": "retired", "retired_in": "9.0.0", "absorbed_by": "SMELL-Z9"},
+      "verdict": "rejected",
+      "decided_by": "reject_an_absorption_by_no_active_smell",
+      "rejection": "absorbed_by must name a smell in the registry; SMELL-Z9 is absent"
+    },
+    {
+      "case": "absorbed_by_not_active",
+      "smell_id": "SMELL-C2",
+      "entry": {"status": "retired", "retired_in": "9.0.0", "absorbed_by": "SMELL-C2"},
+      "verdict": "rejected",
+      "decided_by": "reject_an_absorption_by_no_active_smell",
+      "rejection": "absorbed_by must name an active smell; SMELL-C2 is retired"
+    },
+    {
+      "case": "parameter_declared_by_two_smells",
+      "smell_id": "SMELL-C1",
+      "entry": {
+        "status": "active",
+        "name": "Oversized Function",
+        "severity": "CRITICAL",
+        "rule": "A function body holds more than {parameter_limit} statements.",
+        "fix": "Split the function by phase.",
+        "measure": "statements_in_body",
+        "parameters": {"parameter_limit": "positive_integer"}
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_parameter_declared_by_two_smells",
+      "rejection": "a parameter name must belong to one active smell; parameter_limit is declared by SMELL-H1 and SMELL-C1"
+    },
+    {
+      "case": "retired_with_severity",
+      "smell_id": "SMELL-C2",
+      "entry": {
+        "status": "retired",
+        "severity": "CRITICAL",
+        "retired_in": "9.0.0",
+        "absorbed_by": "SMELL-H2"
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_forbidden_field",
+      "rejection": "severity is forbidden on a retired entry"
+    },
+    {
+      "case": "retired_with_rule",
+      "smell_id": "SMELL-C2",
+      "entry": {
+        "status": "retired",
+        "rule": "A function takes more parameters than its limit.",
+        "retired_in": "9.0.0",
+        "absorbed_by": "SMELL-H2"
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_forbidden_field",
+      "rejection": "rule is forbidden on a retired entry"
+    },
+    {
+      "case": "retired_with_measure",
+      "smell_id": "SMELL-C2",
+      "entry": {
+        "status": "retired",
+        "measure": "parameters_in_signature",
+        "retired_in": "9.0.0",
+        "absorbed_by": "SMELL-H2"
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_forbidden_field",
+      "rejection": "measure is forbidden on a retired entry"
+    },
+    {
+      "case": "retired_with_parameters",
+      "smell_id": "SMELL-C2",
+      "entry": {
+        "status": "retired",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "retired_in": "9.0.0",
+        "absorbed_by": "SMELL-H2"
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_forbidden_field",
+      "rejection": "parameters is forbidden on a retired entry"
+    },
+    {
+      "case": "retired_with_fix_ref",
+      "smell_id": "SMELL-C2",
+      "entry": {
+        "status": "retired",
+        "fix_ref": ["T3"],
+        "retired_in": "9.0.0",
+        "absorbed_by": "SMELL-H2"
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_forbidden_field",
+      "rejection": "fix_ref is forbidden on a retired entry"
+    },
+    {
+      "case": "fix_reads_a_parameter",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function until it takes at most {parameter_limit} parameters.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "accepted",
+      "decided_by": "fix_sentence_of"
+    },
+    {
+      "case": "fix_leaves_a_parameter_unread",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function by responsibility.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "accepted",
+      "decided_by": "fix_sentence_of"
+    },
+    {
+      "case": "fix_missing",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "text_field_of",
+      "rejection": "fix is required on an active entry"
+    },
+    {
+      "case": "fix_empty",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "fix_sentence_of",
+      "rejection": "fix must not be empty"
+    },
+    {
+      "case": "fix_emphasised",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function by **responsibility**.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_emphasis_in_a_sentence",
+      "rejection": "fix must carry no emphasis marker outside a code span; each site adds its own"
+    },
+    {
+      "case": "fix_stray_brace",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function by responsibility {.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_stray_brace",
+      "rejection": "fix carries a brace that is not part of a placeholder"
+    },
+    {
+      "case": "fix_placeholder_in_code_span",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Keep at most `{parameter_limit}` parameters per function.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_placeholder_in_a_code_span",
+      "rejection": "fix carries text in braces inside or across a code span; a rendering would replace it"
+    },
+    {
+      "case": "fix_states_a_number",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function until it takes at most 5 parameters.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_digit_in_a_sentence",
+      "rejection": "fix must state no number; a language file supplies every value"
+    },
+    {
+      "case": "fix_unknown_placeholder",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function until it takes at most {line_limit} parameters.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_an_unknown_or_repeated_placeholder",
+      "rejection": "fix reads a placeholder this entry declares no parameter for"
+    },
+    {
+      "case": "fix_placeholder_repeated",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function to {parameter_limit} parameters, never past {parameter_limit}.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_an_unknown_or_repeated_placeholder",
+      "rejection": "fix reads the parameter parameter_limit more than once"
+    },
+    {
+      "case": "fix_names_a_language",
+      "smell_id": "SMELL-H1",
+      "entry": {
+        "status": "active",
+        "name": "Excessive Arguments",
+        "severity": "HIGH",
+        "rule": "A function takes more than {parameter_limit} parameters.",
+        "fix": "Split the function as Python code splits it.",
+        "measure": "parameters_in_signature",
+        "parameters": {"parameter_limit": "positive_integer"},
+        "fix_ref": ["T14"]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_one_sentence_naming_a_language",
+      "rejection": "SMELL-H1's fix names the language python; the languages that adopt it are the ones whose files name it"
+    },
+    {
+      "case": "retired_with_fix",
+      "smell_id": "SMELL-C2",
+      "entry": {
+        "status": "retired",
+        "fix": "Flatten the nesting.",
+        "retired_in": "9.0.0",
+        "absorbed_by": "SMELL-H2"
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_forbidden_field",
+      "rejection": "fix is forbidden on a retired entry"
+    },
+    {
+      "case": "name_absent",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "text_field_of",
+      "rejection": "name is required on an active entry"
+    },
+    {
+      "case": "name_empty",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must not be empty"
+    },
+    {
+      "case": "name_emphasised",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep *Call* Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_line_feed",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call\nChain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_carriage_return",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call\rChain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_link",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep [Call](target) Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_closing_hash",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain #",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_html_tag",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep <b>Call</b> Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_entity",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep &amp; Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_of_spaces_only",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "   ",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_leading_space",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": " Deep Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_trailing_space",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain ",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_two_spaces_between_words",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep  Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_every_allowed_mark",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "What/How Schema-Keyed (Pass 2) Check",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "accepted",
+      "decided_by": "smell_name_of"
+    },
+    {
+      "case": "name_with_spaced_hyphen",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep - Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_spaced_slash",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep / Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_with_doubled_hyphen",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep--Call Chain",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "smell_name_of",
+      "rejection": "name must be words of letters and digits with one space or one - between words, once ( ) / are removed; any other mark or spacing can change the anchor of its heading"
+    },
+    {
+      "case": "name_names_a_language",
+      "smell_id": "SMELL-C4",
+      "entry": {
+        "status": "active",
+        "name": "Deep Call Chain (TypeScript Only)",
+        "severity": "CRITICAL",
+        "rule": "A function takes more parameters than its limit.",
+        "fix": "Split the function by responsibility.",
+        "fix_ref": [
+          "T4"
+        ]
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_one_sentence_naming_a_language",
+      "rejection": "SMELL-C4's name names the language typescript; the languages that adopt it are the ones whose files name it"
+    },
+    {
+      "case": "retired_with_name",
+      "smell_id": "SMELL-C2",
+      "entry": {
+        "status": "retired",
+        "name": "Nested Loops",
+        "retired_in": "9.0.0",
+        "absorbed_by": "SMELL-H2"
+      },
+      "verdict": "rejected",
+      "decided_by": "reject_a_forbidden_field",
+      "rejection": "name is forbidden on a retired entry"
+    }
+  ]
+}

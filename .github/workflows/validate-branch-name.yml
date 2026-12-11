@@ -1,0 +1,33 @@
+# Validate branch names for this repository
+# Enforces the convention: <type>/<issue-number>-<short-description>
+#
+# The branch validator checks the release workflow's record before applying
+# the naming convention to a release PR.
+# See: git/workflow.md#branch-naming-conventions for the full specification
+
+name: Validate Branch Name
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  validate:
+    name: validate / validate-branch-name
+    runs-on: ubuntu-latest
+    steps:
+      - uses: $/.github/actions/verify-release-pr
+        id: release
+      - name: Validate branch name
+        if: >-
+          ${{ steps.release.outputs.verified != 'true' &&
+            !(github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.id == github.event.pull_request.base.repo.id &&
+              github.event.pull_request.user.login == 'dependabot[bot]') }}
+        uses: $/.github/actions/validate-branch-name
+        with:
+          branch-name: ${{ github.head_ref || github.ref_name }}
