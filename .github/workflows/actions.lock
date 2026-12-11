@@ -8,11 +8,11 @@ workflows:
     '.github/workflows/check-ci-workflow-configuration.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
-        - 'astral-sh/setup-uv@v10.4.0'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/check-documentation-architecture.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
-        - 'astral-sh/setup-uv@v10.4.0'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/check-python-quality-reusable.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884'
@@ -24,7 +24,7 @@ workflows:
     '.github/workflows/crosshair-claims.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
-        - 'astral-sh/setup-uv@v10.4.0'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/docs.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/deploy-pages@v5.0.1'
@@ -32,11 +32,11 @@ workflows:
         - 'actions/upload-pages-artifact@v5.0.0'
     '.github/workflows/installed-wheel.yml':
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.4.0'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/link-validation.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.4.0'
+        - 'astral-sh/setup-uv@v10.4.2'
         - 'lycheeverse/lychee-action@v2.9.0'
     '.github/workflows/lint-commit-reusable.yml':
         - 'actions/checkout@v7.0.1'
@@ -45,7 +45,7 @@ workflows:
     '.github/workflows/pytest.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
-        - 'astral-sh/setup-uv@v10.4.0'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/release-please-reusable.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
@@ -54,10 +54,10 @@ workflows:
         - 'googleapis/release-please-action@v5.0.0'
     '.github/workflows/rule-documents.yml':
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.4.0'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/secret-scan.yml':
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.4.0'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/sync-labels.yml':
         - 'actions/checkout@v7.0.1'
         - 'crazy-max/ghaction-github-labeler@v6.0.0'
@@ -76,7 +76,7 @@ workflows:
     '.github/workflows/validate-pr-title.yml': []
     '.github/workflows/verify-code-examples.yml':
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.4.0'
+        - 'astral-sh/setup-uv@v10.4.2'
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'
@@ -140,9 +140,9 @@ dependencies:
         commit: 'sha1-68559e99cc807c1eb7e9238fd43a15bba460eec2'
         owner_id: 115962839
         repo_id: 846733598
-    'astral-sh/setup-uv@v10.4.0':
-        ref: 'v10.4.0'
-        commit: 'sha1-1db35dd8eee11c5894872e0b383ae6c406cf738d'
+    'astral-sh/setup-uv@v10.4.2':
+        ref: 'v10.4.2'
+        commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
     'crazy-max/ghaction-github-labeler@v6.0.0':

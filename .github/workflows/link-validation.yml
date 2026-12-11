@@ -74,7 +74,7 @@ jobs:
       # pytest.yml, because this workflow has no paths filter: the renamed
       # or added file can be any file in the repository.
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Resolve own-repository links in the checkout
         run: >-
