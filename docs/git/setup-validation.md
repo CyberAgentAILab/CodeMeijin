@@ -125,7 +125,7 @@ If you're using a fork of the guideline repository, update the workflow file ref
 For example, change the action reference in `.github/workflows/lint-commit.yml`:
 <!-- x-release-please-start-version -->
 ```yaml
-- uses: YourOrg/YourFork/.github/actions/validate-commit-messages@v10.9.1
+- uses: YourOrg/YourFork/.github/actions/validate-commit-messages@v10.10.0
 ```
 <!-- x-release-please-end -->
 
@@ -137,7 +137,7 @@ For repositories with existing commit history before adopting these workflows, a
 ```yaml
 jobs:
   release:
-    uses: CyberAgentAILab/CodeMeijin/.github/workflows/release-please-reusable.yml@v10.9.1
+    uses: CyberAgentAILab/CodeMeijin/.github/workflows/release-please-reusable.yml@v10.10.0
     with:
       bootstrap-sha: 'abc123...'  # Your most recent commit SHA before adopting this workflow
 ```
@@ -348,7 +348,7 @@ fix what it finds or list those paths under `exclude-paths`:
 
 <!-- x-release-please-start-version -->
 ```yaml
-- uses: CyberAgentAILab/CodeMeijin/.github/actions/check-python-quality@v10.9.1
+- uses: CyberAgentAILab/CodeMeijin/.github/actions/check-python-quality@v10.10.0
   with:
     exclude-paths: |
       examples/**
@@ -388,7 +388,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: CyberAgentAILab/CodeMeijin/.github/actions/check-python-quality@v10.9.1
+      - uses: CyberAgentAILab/CodeMeijin/.github/actions/check-python-quality@v10.10.0
         with:
           report-path: quality.json
           fail-on-violation: 'false'

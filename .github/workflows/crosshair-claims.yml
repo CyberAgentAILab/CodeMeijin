@@ -25,6 +25,7 @@ on:
   # so the weekly run starts from a table that passed. pyproject.toml and
   # uv.lock are here because they pin the pytest that runs the table.
   pull_request:
+    branches: [main]
     paths:
       - 'tool_claims/**'
       - 'pyproject.toml'

@@ -19,12 +19,19 @@ NO_VIOLATIONS_REPORT = "No violations found."
 
 
 class Violation(NamedTuple):
+    """A call-graph finding shared by the text and JSON reporters.
+
+    Example:
+        >>> finding = Violation(
+        ...     "SMELL-H2", "Deep nesting", "nesting depth 3",
+        ...     file="app.py", function="load_config", line=12)
+        >>> (finding.file, finding.function, finding.line)
+        ('app.py', 'load_config', 12)
+    """
+
     smell_id: str
     description: str
-    location: str
     details: str
-    # Structured fields for machine-readable output; the display fields
-    # above keep their human-oriented formatting for the text reports.
     file: str = ""
     function: str = ""
     line: int = 0

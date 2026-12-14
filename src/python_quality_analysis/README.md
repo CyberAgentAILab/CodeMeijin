@@ -82,7 +82,7 @@ Other repositories can run the combined checker without installing anything, str
 
 <!-- x-release-please-start-version -->
 ```bash
-uvx --from git+https://github.com/CyberAgentAILab/CodeMeijin@v10.9.1 check-quality <file.py>
+uvx --from git+https://github.com/CyberAgentAILab/CodeMeijin@v10.10.0 check-quality <file.py>
 ```
 <!-- x-release-please-end -->
 
@@ -126,7 +126,7 @@ A repository that does not install the plugin registers the hook in `.claude/set
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --from git+https://github.com/CyberAgentAILab/CodeMeijin@v10.9.1 quality-check-hook",
+            "command": "uvx --from git+https://github.com/CyberAgentAILab/CodeMeijin@v10.10.0 quality-check-hook",
             "timeout": 30,
             "statusMessage": "Checking Python quality guidelines"
           }

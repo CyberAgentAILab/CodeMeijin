@@ -44,7 +44,6 @@ def _make_violation(smell_id: str = "SMELL-H2") -> Violation:
     return Violation(
         smell_id=smell_id,
         description="Deep nesting",
-        location="m.deep  (m.py:3)",
         details="nesting depth 4 (threshold: 3)",
         file="m.py",
         function="deep",
@@ -59,7 +58,6 @@ def _record_with_file(file: str) -> ViolationRecord:
         Violation(
             smell_id="SMELL-H2",
             description="Deep nesting",
-            location="deep  (m.py:3)",
             details="nesting depth 4 (threshold: 3)",
             file=file,
             function="deep",

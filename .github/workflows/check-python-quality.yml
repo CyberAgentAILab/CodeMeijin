@@ -16,6 +16,7 @@ name: Check Python Quality
 
 on:
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
 # No paths filter, unlike pytest.yml. The check reads the whole repository

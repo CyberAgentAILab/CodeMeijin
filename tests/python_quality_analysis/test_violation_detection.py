@@ -114,7 +114,7 @@ class TestGuardExpressionViolations:
         violations = find_violations(functions, {}, limits(nesting_limit=3))
         assert violations[0].details == "validation fallback"
         assert violations[0].line == 5
-        assert "m.py:5" in violations[0].location
+        assert violations[0].file == "m.py"
 
     def test_each_occurrence_reported_separately(self) -> None:
         first = GuardExpressionOccurrence(5, "validation fallback")
@@ -123,16 +123,11 @@ class TestGuardExpressionViolations:
         violations = find_violations(functions, {}, limits(nesting_limit=3))
         assert [violation.line for violation in violations] == [5, 9]
 
-    def test_location_uses_qualified_name_not_the_dict_key(self) -> None:
-        # Aligned with the other detectors: location shows the bare
-        # qualified_name, not short_name(key). The dict key carries a
-        # module path to prove it is no longer read; the file is already
-        # disambiguated in the parens.
+    def test_function_field_uses_qualified_name(self) -> None:
         occurrence = GuardExpressionOccurrence(5, "validation fallback")
         functions = {"pkg/m.py::a": _guarded_info("a", occurrence)}
         violations = find_violations(functions, {}, limits(nesting_limit=3))
-        assert violations[0].location == "a  (m.py:5)"
-        assert "pkg/m." not in violations[0].location
+        assert violations[0].function == "a"
 
 
 class TestCombinedViolations:

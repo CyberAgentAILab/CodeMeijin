@@ -40,7 +40,7 @@ ignore_worktree_directory() {
 RELEASE_TYPE="simple"                      # Project type: simple, python, node, go, rust
 PACKAGE_NAME=$(basename "$(pwd)")          # Default to current directory name
 GUIDELINE_REPOSITORY="CyberAgentAILab/CodeMeijin"  # owner/name of the guideline repository
-GUIDELINE_REF="v10.9.1"  # x-release-please-version
+GUIDELINE_REF="v10.10.0"  # x-release-please-version
 SKIP_RELEASES=false                        # Whether to skip release automation setup
 WITH_PYTHON_QUALITY=false                  # Whether to add the Python quality check workflow
 CONFIGURE_GITHUB=false

@@ -88,6 +88,20 @@ def severity_of_smell(smell_id: str) -> Severity:
     return severity_of(SmellId(smell_id))
 
 
+def _record(
+    smell_id: str, file: str, function: str, line: int, detail: str
+) -> ViolationRecord:
+    return {
+        "smell_id": smell_id,
+        "severity": severity_of_smell(smell_id),
+        "file": file,
+        "function": function,
+        "line": line,
+        "detail": detail,
+        "fix_ref": FIX_REFERENCE_OF_SMELL[SmellId(smell_id)],
+    }
+
+
 def violation_to_record(violation: Violation) -> ViolationRecord:
     """Convert a call-graph Violation into the canonical JSON record.
 
@@ -98,23 +112,22 @@ def violation_to_record(violation: Violation) -> ViolationRecord:
     rejects a checked rule that names no transformation.
 
     Example:
-        >>> v = Violation("SMELL-H2", "Deep nesting", "m.f  (m.py:3)",
-        ...               "nesting depth 4 (threshold: 3)",
-        ...               "m.py", "f", 3)
-        >>> violation_to_record(v)["severity"]
+        >>> violation = Violation(
+        ...     "SMELL-H2", "Deep nesting",
+        ...     "nesting depth 4 (threshold: 3)",
+        ...     file="m.py", function="f", line=3)
+        >>> violation_to_record(violation)["severity"]
         'HIGH'
-        >>> violation_to_record(v)["fix_ref"]
+        >>> violation_to_record(violation)["fix_ref"]
         'docs/transformations/T3.md'
     """
-    return {
-        "smell_id": violation.smell_id,
-        "severity": severity_of_smell(violation.smell_id),
-        "file": violation.file,
-        "function": violation.function,
-        "line": violation.line,
-        "detail": violation.details,
-        "fix_ref": FIX_REFERENCE_OF_SMELL[SmellId(violation.smell_id)],
-    }
+    return _record(
+        smell_id=violation.smell_id,
+        file=violation.file,
+        function=violation.function,
+        line=violation.line,
+        detail=violation.details,
+    )
 
 
 def oversized_function_record(
@@ -131,16 +144,16 @@ def oversized_function_record(
         >>> record["detail"]
         '20 statements (threshold: 10)'
     """
-    return {
-        "smell_id": "SMELL-C1",
-        "severity": severity_of_smell("SMELL-C1"),
-        "file": file_path,
-        "function": function_result["name"],
-        "line": function_result["line"],
-        "detail": f"{function_result['statements']} statements"
-        f" (threshold: {threshold})",
-        "fix_ref": FIX_REFERENCE_OF_SMELL[SmellId("SMELL-C1")],
-    }
+    return _record(
+        smell_id="SMELL-C1",
+        file=file_path,
+        function=function_result["name"],
+        line=function_result["line"],
+        detail=(
+            f"{function_result['statements']} statements"
+            f" (threshold: {threshold})"
+        ),
+    )
 
 
 def member_mutation_record(
@@ -157,16 +170,16 @@ def member_mutation_record(
         >>> member_mutation_record("m.py", mutation)["detail"]
         "member 'settings' mutated after construction (item assignment)"
     """
-    return {
-        "smell_id": "SMELL-C3",
-        "severity": severity_of_smell("SMELL-C3"),
-        "file": file_path,
-        "function": f"{mutation.class_name}.{mutation.method_name}",
-        "line": mutation.line,
-        "detail": f"member '{mutation.member_name}' mutated after construction"
-        f" ({mutation.mutation_kind})",
-        "fix_ref": FIX_REFERENCE_OF_SMELL[SmellId("SMELL-C3")],
-    }
+    return _record(
+        smell_id="SMELL-C3",
+        file=file_path,
+        function=f"{mutation.class_name}.{mutation.method_name}",
+        line=mutation.line,
+        detail=(
+            f"member '{mutation.member_name}' mutated after construction"
+            f" ({mutation.mutation_kind})"
+        ),
+    )
 
 
 def schema_dict_return_record(
@@ -183,15 +196,13 @@ def schema_dict_return_record(
         >>> schema_dict_return_record("m.py", finding)["smell_id"]
         'SMELL-H11'
     """
-    return {
-        "smell_id": "SMELL-H11",
-        "severity": severity_of_smell("SMELL-H11"),
-        "file": file_path,
-        "function": finding.function_name,
-        "line": finding.line,
-        "detail": finding.signal,
-        "fix_ref": FIX_REFERENCE_OF_SMELL[SmellId("SMELL-H11")],
-    }
+    return _record(
+        smell_id="SMELL-H11",
+        file=file_path,
+        function=finding.function_name,
+        line=finding.line,
+        detail=finding.signal,
+    )
 
 
 def type_dispatch_record(
@@ -205,15 +216,13 @@ def type_dispatch_record(
         >>> type_dispatch_record("m.py", finding)["fix_ref"]
         'docs/transformations/T9.md'
     """
-    return {
-        "smell_id": "SMELL-M2",
-        "severity": severity_of_smell("SMELL-M2"),
-        "file": file_path,
-        "function": finding.function_name,
-        "line": finding.line,
-        "detail": finding.signal,
-        "fix_ref": FIX_REFERENCE_OF_SMELL[SmellId("SMELL-M2")],
-    }
+    return _record(
+        smell_id="SMELL-M2",
+        file=file_path,
+        function=finding.function_name,
+        line=finding.line,
+        detail=finding.signal,
+    )
 
 
 def render_json_report(records: Sequence[ViolationRecord]) -> str:

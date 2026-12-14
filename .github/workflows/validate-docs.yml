@@ -2,6 +2,7 @@ name: Validate Documentation
 
 on:
   pull_request:
+    branches: [main]
     paths:
       - 'docs/**'
       # docs/changelog.md includes the root CHANGELOG.md and mkdocs.yml

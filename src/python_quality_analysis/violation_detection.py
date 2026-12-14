@@ -72,7 +72,6 @@ def _parameter_count_violation(
     return Violation(
         smell_id="SMELL-H1",
         description="Excessive arguments",
-        location=f"{info.qualified_name}  ({info.file_path}:{info.lineno})",
         details=(
             f"{info.parameter_count} parameters (threshold: {parameter_limit})"
         ),
@@ -99,9 +98,6 @@ def _guard_expression_violation(
     return Violation(
         smell_id="SMELL-H10",
         description="Guard logic as expression",
-        location=(
-            f"{info.qualified_name}  ({info.file_path}:{occurrence.line})"
-        ),
         details=occurrence.details,
         file=info.file_path,
         function=info.qualified_name,
@@ -126,7 +122,6 @@ def _nesting_violation(
     return Violation(
         smell_id="SMELL-H2",
         description="Deep nesting",
-        location=f"{info.qualified_name}  ({info.file_path}:{info.lineno})",
         details=(
             f"nesting depth {info.nesting_depth}"
             f" (threshold: {nesting_threshold})"

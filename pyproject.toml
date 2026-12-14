@@ -1,6 +1,6 @@
 [project]
 name = "codemeijin"
-version = "10.9.1"
+version = "10.10.0"
 description = "Comprehensive coding guidelines for Python and TypeScript focused on readability and maintainability"
 readme = "README.md"
 # The wheel and sdist ship tool code and rules/ under MIT. The CC BY 4.0
@@ -34,7 +34,6 @@ build-backend = "hatchling.build"
 packages = [
     "src/ci_workflow_configuration",
     "src/documentation_architecture",
-    "src/markdown_structure",
     "src/python_quality_analysis",
 ]
 
@@ -52,7 +51,6 @@ packages = [
 only-include = [
     "src/ci_workflow_configuration",
     "src/documentation_architecture",
-    "src/markdown_structure",
     "src/python_quality_analysis",
     "rules",
     "LICENSE",
@@ -66,6 +64,7 @@ dev = [
     "crosshair-tool>=0.0.110",
     "deal>=4.24.6",
     "hypothesis>=6.163.1",
+    "markdown-structure",
     "markdown>=3.10.1",
     "mypy>=2.2.0",
     "pre-commit>=4.7.0",
@@ -83,6 +82,9 @@ dev = [
 exclude-newer = "7 days"
 # 0.10.0 preserves eligible locked versions when the cutoff changes.
 required-version = ">=0.10.0"
+
+[tool.uv.sources]
+markdown-structure = { path = "packages/markdown-structure", editable = true }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -118,6 +120,7 @@ follow_untyped_imports = true
 [tool.ruff]
 line-length = 79
 target-version = "py313"
+src = [".", "src", "packages/markdown-structure/src"]
 # Ruff 0.16 also formats the Python blocks in Markdown files. Those
 # blocks are checked by running them (pytest --codeblocks) instead.
 extend-exclude = ["*.md"]

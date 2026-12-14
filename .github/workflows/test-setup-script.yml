@@ -18,6 +18,7 @@ name: Test Setup Script
 
 on:
   pull_request:
+    branches: [main]
     paths:
       - 'scripts/**'
       - '.github/actions/prepare-release-pr/**'

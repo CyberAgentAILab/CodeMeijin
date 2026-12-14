@@ -175,12 +175,7 @@ class TestFindDelegationChainViolations:
         adjacency = {"a": ["b"], "b": ["external"]}
         assert _chain_violations(functions, adjacency) == []
 
-    def test_location_uses_qualified_name_without_duplicating_path(
-        self,
-    ) -> None:
-        # Keys carry the file path ('pkg/mod.py::entry'); location must
-        # read from qualified_name so the path appears only once,
-        # matching other detectors.
+    def test_location_fields_come_from_the_chain_start(self) -> None:
         functions = {
             "pkg/mod.py::entry": _located("entry", 7),
             "pkg/mod.py::middle": _located("middle", 12, delegator=True),
@@ -192,7 +187,9 @@ class TestFindDelegationChainViolations:
         }
         violations = _chain_violations(functions, adjacency)
         assert len(violations) == 1
-        assert violations[0].location == "entry  (pkg/mod.py:7)"
+        assert violations[0].function == "entry"
+        assert violations[0].file == "pkg/mod.py"
+        assert violations[0].line == 7
 
 
 # The module from #700: read_setting calls the method Path.read_text,

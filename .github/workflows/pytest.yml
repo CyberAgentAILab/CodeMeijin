@@ -2,13 +2,16 @@ name: Python Checks
 
 on:
   pull_request:
+    branches: [main]
     paths:
       - 'src/**'
+      - 'packages/markdown-structure/**'
       - 'tests/**'
       # The tests read generated documents and the README's sample report.
       - '.claude/rules/**'
       - 'README.md'
       - 'docs/index.md'
+      - '.claude-plugin/marketplace.json'
       - '.codex-plugin/plugin.json'
       - 'hooks/**'
       - 'scripts/publication/**'
@@ -40,11 +43,13 @@ on:
       - main
     paths:
       - 'src/**'
+      - 'packages/markdown-structure/**'
       - 'tests/**'
       # The tests read generated documents and the README's sample report.
       - '.claude/rules/**'
       - 'README.md'
       - 'docs/index.md'
+      - '.claude-plugin/marketplace.json'
       - '.codex-plugin/plugin.json'
       - 'hooks/**'
       - 'scripts/publication/**'
@@ -91,11 +96,16 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen --group dev
 
+      - name: Install Codex CLI
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/codex-cli" @openai/codex@0.177.4
+          printf '%s\n' "$RUNNER_TEMP/codex-cli/bin" >> "$GITHUB_PATH"
+
       - name: Run tests
         run: uv run pytest
 
       - name: Run doctests
-        run: uv run python -m pytest --doctest-modules src/ spec/
+        run: uv run python -m pytest --doctest-modules src/ spec/ packages/markdown-structure/src/
 
   mypy:
     runs-on: ubuntu-latest

@@ -2,6 +2,7 @@ name: Verify Code Examples
 
 on:
   pull_request:
+    branches: [main]
     paths:
       - 'docs/**/*.md'
       - 'pyproject.toml'

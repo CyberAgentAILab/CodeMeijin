@@ -13,10 +13,10 @@ name: Check Documentation Architecture
 
 on:
   pull_request:
+    branches: [main]
     paths:
       - 'docs/principles/**'
       - 'src/documentation_architecture/**'
-      - 'src/markdown_structure/**'
       - 'pyproject.toml'
       - 'uv.lock'
       - '.github/workflows/check-documentation-architecture.yml'
@@ -26,7 +26,6 @@ on:
     paths:
       - 'docs/principles/**'
       - 'src/documentation_architecture/**'
-      - 'src/markdown_structure/**'
       - 'pyproject.toml'
       - 'uv.lock'
       - '.github/workflows/check-documentation-architecture.yml'

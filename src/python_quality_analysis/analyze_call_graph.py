@@ -190,7 +190,10 @@ def _print_severity_group(violations: list[Violation], severity: str) -> None:
     print(f"\n--- {severity} ({len(group)}) ---")
     for violation in group:
         print(f"  [{violation.smell_id}] {violation.description}")
-        print(f"       at: {violation.location}")
+        print(
+            f"       at: {violation.function}"
+            f"  ({violation.file}:{violation.line})"
+        )
         print(f"       {violation.details}")
 
 

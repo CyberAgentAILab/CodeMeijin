@@ -110,10 +110,6 @@ def _build_chain_violation(
     return Violation(
         smell_id="SMELL-C4",
         description="Delegation chain",
-        location=(
-            f"{start_info.qualified_name}"
-            f"  ({start_info.file_path}:{start_info.lineno})"
-        ),
         details=(
             f"{chain_display}\n              "
             f"pure delegators: {', '.join(delegators)}"

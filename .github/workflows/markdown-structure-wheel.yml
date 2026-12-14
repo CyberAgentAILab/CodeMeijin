@@ -1,0 +1,40 @@
+name: Markdown Structure Wheel
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'packages/markdown-structure/**'
+      - '.github/workflows/markdown-structure-wheel.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/markdown-structure/**'
+      - '.github/workflows/markdown-structure-wheel.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  markdown-structure-wheel:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Import markdown_structure from the wheel built from its sdist
+        shell: bash
+        run: |
+          smoke_directory=$(mktemp -d "$RUNNER_TEMP/markdown-structure.XXXXXX")
+          uv build --python 3.13 --sdist --out-dir "$smoke_directory/dist" packages/markdown-structure
+          uv build --python 3.13 --wheel --out-dir "$smoke_directory/dist" "$smoke_directory"/dist/*.tar.gz
+          uv venv --python 3.13 "$smoke_directory/venv"
+          uv pip install --python "$smoke_directory/venv/bin/python" "$smoke_directory"/dist/*.whl
+          cd "$smoke_directory"
+          ./venv/bin/python -I -c 'import markdown_structure.rendered_tree'

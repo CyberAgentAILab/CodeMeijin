@@ -1,4 +1,4 @@
-"""Verify installed Codex hooks with ISHITA_CODEX_E2E=1 pytest."""
+"""Verify installed Codex hooks using Codex CLI and uv."""
 
 import json
 import os
@@ -22,11 +22,6 @@ PATCH = "\n".join(
     ["*** Begin Patch", "*** Add File: sample.py"]
     + [f"+{line}" for line in SOURCE.splitlines()]
     + ["*** End Patch"]
-)
-
-pytestmark = pytest.mark.skipif(
-    os.environ.get("ISHITA_CODEX_E2E") != "1",
-    reason="requires Codex CLI and uv (ISHITA_CODEX_E2E=1)",
 )
 
 

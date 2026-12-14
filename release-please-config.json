@@ -7,6 +7,16 @@
       "include-component-in-tag": false,
       "extra-files": [
         "pyproject.toml",
+        {
+          "type": "toml",
+          "path": "uv.lock",
+          "jsonpath": "$.package[?(@.name.value=='codemeijin' || @.name.value=='markdown-structure')].version"
+        },
+        {
+          "type": "toml",
+          "path": "packages/markdown-structure/pyproject.toml",
+          "jsonpath": "$.project.version"
+        },
         "README.md",
         "src/python_quality_analysis/README.md",
         "docs/git/setup-validation.md",

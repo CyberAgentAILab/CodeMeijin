@@ -406,7 +406,7 @@ wheels = [
 
 [[package]]
 name = "codemeijin"
-version = "10.9.1"
+version = "10.10.0"
 source = { editable = "." }
 dependencies = [
     { name = "cmarkgfm" },
@@ -421,6 +421,7 @@ dev = [
     { name = "deal" },
     { name = "hypothesis" },
     { name = "markdown" },
+    { name = "markdown-structure" },
     { name = "mypy" },
     { name = "pre-commit" },
     { name = "pytest" },
@@ -445,6 +446,7 @@ dev = [
     { name = "deal", specifier = ">=4.24.6" },
     { name = "hypothesis", specifier = ">=6.163.1" },
     { name = "markdown", specifier = ">=3.10.1" },
+    { name = "markdown-structure", editable = "packages/markdown-structure" },
     { name = "mypy", specifier = ">=2.2.0" },
     { name = "pre-commit", specifier = ">=4.7.0" },
     { name = "pytest", specifier = ">=9.0.2" },
@@ -574,6 +576,17 @@ sdist = { url = "https://files.pythonhosted.org/packages/4e/d4/f3f4b6ed70b7c7608
 wheels = [
     { url = "https://files.pythonhosted.org/packages/75/e6/1c7b7a48aa3f2c2a5d3c71a6c9c90a6c8c2903e5c73663b5f5e38f87257f/markdown-3.11.1-py3-none-any.whl", hash = "sha256:f1fa378ba5d682900c9ecb55ccceacca936016dda7c3b27097e8ae03ff78feb5", size = 116774, upload-time = "2026-10-13T19:29:12.066Z" },
 ]
+
+[[package]]
+name = "markdown-structure"
+version = "10.10.0"
+source = { editable = "packages/markdown-structure" }
+dependencies = [
+    { name = "cmarkgfm" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "cmarkgfm", specifier = ">=2025.10.22" }]
 
 [[package]]
 name = "markupsafe"

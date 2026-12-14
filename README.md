@@ -9,7 +9,7 @@ Help your coding agent write code you can understand and change.
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757)](#install)
 [![Codex plugin](https://img.shields.io/badge/Codex-plugin-black)](#install)
 <!-- x-release-please-start-version -->
-[![Version](https://img.shields.io/static/v1?label=version&message=10.9.1&color=blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/static/v1?label=version&message=10.10.0&color=blue)](CHANGELOG.md)
 <!-- x-release-please-end -->
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT_%2B_CC_BY_4.0-green)](#license)
 

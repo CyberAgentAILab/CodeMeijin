@@ -31,7 +31,7 @@ exit code 0, and an ``off`` rule is not reported.
 from __future__ import annotations
 
 import sys
-from collections.abc import Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from typing import Annotated, Literal
 
@@ -165,32 +165,14 @@ def collect_oversized_functions(
     ]
 
 
-def collect_member_mutations(file_path: str) -> list[ViolationRecord]:
-    """Collect SMELL-C3 records for members mutated after construction.
-
-    Writes inside ``__init__`` and ``__post_init__`` are the
-    construction phase and are exempt.
-    """
-    mutations = find_file_member_mutations(file_path)
-    return [
-        member_mutation_record(file_path, mutation) for mutation in mutations
-    ]
-
-
-def collect_schema_dict_returns(file_path: str) -> list[ViolationRecord]:
-    """Collect SMELL-H11 records for functions returning schema-keyed
-    dicts."""
-    findings = find_file_schema_dict_returns(file_path)
-    return [
-        schema_dict_return_record(file_path, finding) for finding in findings
-    ]
-
-
-def collect_type_dispatches(file_path: str) -> list[ViolationRecord]:
-    """Collect SMELL-M2 records for functions that dispatch on a
-    parameter's type."""
-    findings = find_file_type_dispatches(file_path)
-    return [type_dispatch_record(file_path, finding) for finding in findings]
+def _collect_detector_records[Finding](
+    file_path: str,
+    detector: Callable[[str], Iterable[Finding]],
+    record_builder: Callable[[str, Finding], ViolationRecord],
+) -> list[ViolationRecord]:
+    """Convert a file detector's findings into report records."""
+    findings = detector(file_path)
+    return [record_builder(file_path, finding) for finding in findings]
 
 
 def collect_graph_violations(
@@ -245,9 +227,15 @@ def collect_single_file_violations(
     oversized_records = collect_oversized_functions(
         file_path, statement_threshold
     )
-    mutation_records = collect_member_mutations(file_path)
-    schema_dict_records = collect_schema_dict_returns(file_path)
-    type_dispatch_records = collect_type_dispatches(file_path)
+    mutation_records = _collect_detector_records(
+        file_path, find_file_member_mutations, member_mutation_record
+    )
+    schema_dict_records = _collect_detector_records(
+        file_path, find_file_schema_dict_returns, schema_dict_return_record
+    )
+    type_dispatch_records = _collect_detector_records(
+        file_path, find_file_type_dispatches, type_dispatch_record
+    )
     return (
         oversized_records
         + mutation_records
