@@ -59,7 +59,7 @@ jobs:
 
       - name: Run Release Please
         id: release
-        uses: googleapis/release-please-action@v5.0.0
+        uses: googleapis/release-please-action@v5.0.2
         with:
           token: ${{ secrets.github-token || secrets.GITHUB_TOKEN }}
 
