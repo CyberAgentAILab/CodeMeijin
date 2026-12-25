@@ -54,7 +54,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2'
         - 'astral-sh/setup-uv@v10.3.3'
-        - 'googleapis/release-please-action@v5.0.0'
+        - 'googleapis/release-please-action@v5.0.3'
     '.github/workflows/rule-documents.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.0'
@@ -91,11 +91,6 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/create-github-app-token@v3.4.0':
-        ref: 'v3.4.0'
-        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
-        owner_id: 44036562
-        repo_id: 642580244
     'actions/deploy-pages@v5.0.1':
         ref: 'v5.0.1'
         commit: 'sha1-368f82528645a54fb793d4d04e342629a3f51346'
@@ -158,14 +153,9 @@ dependencies:
         commit: 'sha1-548a7c3603594ec17c819e1239f281a3b801ab4d'
         owner_id: 1951866
         repo_id: 216050313
-    'google-github-actions/auth@v3.0.0':
-        ref: 'v3.0.0'
-        commit: 'sha1-7c6bc770dae815cd3e89ee6cdf493a5fab2cc093'
-        owner_id: 71461757
-        repo_id: 407242578
-    'googleapis/release-please-action@v5.0.0':
-        ref: 'v5.0.0'
-        commit: 'sha1-45996ed1f6d02564a971a2fa1b5860e934307cf7'
+    'googleapis/release-please-action@v5.0.3':
+        ref: 'v5.0.3'
+        commit: 'sha1-551209b7dd10cb61b2fbcdce28aa097d1e689759'
         owner_id: 16785467
         repo_id: 262236530
     'lycheeverse/lychee-action@v2.9.0':
